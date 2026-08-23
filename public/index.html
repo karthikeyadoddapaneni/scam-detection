@@ -28,7 +28,7 @@
       <!-- ==========================================
            1. SPLASH SCREEN
            ========================================== -->
-      <div id="screen-splash" class="cipher-screen active">
+      <div id="screen-splash" class="cipher-screen active" onclick="CipherApp.completeSplash(event)" style="cursor: pointer;">
         <div class="splash-cipher-animation">
           <div class="splash-cipher-pulse"></div>
           <div class="splash-cipher-particles"></div>
@@ -36,6 +36,10 @@
         </div>
         <h1 class="splash-brand-title">CIPHER</h1>
         <p class="splash-brand-tagline">Click with confidence.</p>
+        <button class="btn-primary" onclick="CipherApp.completeSplash(event)" style="margin-top: 28px; width: 85%; max-width: 280px; font-weight: 700; font-size: 16px; padding: 15px 28px; border-radius: 999px; box-shadow: 0 8px 24px rgba(37,99,235,0.35); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+          <span>Get Started</span>
+          <span>➔</span>
+        </button>
       </div>
 
       <!-- ==========================================

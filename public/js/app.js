@@ -20,14 +20,25 @@ const CipherApp = {
 
   // 1. Splash & Onboarding Transition
   _startSplashTimer() {
-    setTimeout(() => {
-      const hasSeenOnboarding = localStorage.getItem('cipher_onboarding_done');
-      if (hasSeenOnboarding) {
-        this.navigateTo('screen-home');
-      } else {
-        this.navigateTo('screen-onboarding');
-      }
-    }, 1800);
+    this.splashTimer = setTimeout(() => {
+      this.completeSplash();
+    }, 2500);
+  },
+
+  completeSplash(e) {
+    if (e && typeof e.stopPropagation === 'function') {
+      e.stopPropagation();
+    }
+    if (this.splashTimer) {
+      clearTimeout(this.splashTimer);
+      this.splashTimer = null;
+    }
+    const hasSeenOnboarding = localStorage.getItem('cipher_onboarding_done');
+    if (hasSeenOnboarding) {
+      this.navigateTo('screen-home');
+    } else {
+      this.navigateTo('screen-onboarding');
+    }
   },
 
   nextOnboarding() {
