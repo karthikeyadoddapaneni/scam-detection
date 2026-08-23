@@ -878,28 +878,51 @@ def analyze_endpoint():
         }), 500
 
 
-@app.route("/api/feedback", methods=["POST"])
-def feedback_endpoint():
-    """Logs user feedback for continuous improvement."""
-    try:
-        data = request.get_json(force=True, silent=True) or {}
-        analysis_id = data.get("analysis_id")
-        predicted_cat = data.get("predicted_category", "UNKNOWN")
-        status = data.get("feedback_status", "CONFIRMED")
-        comment = data.get("user_comment", "")
+@app.route("/api/health", methods=["GET"])
+def health_route():
+    return jsonify({"status": "ok", "service": "CIPHER Backend"})
 
-        log_user_feedback(analysis_id, predicted_cat, status, comment, db_path=DB_PATH)
+@app.route("/api/detect/message", methods=["POST"])
+def detect_message_route():
+    from backend.services.message_detector import detect_message_scam
+    data = request.get_json(force=True, silent=True) or {}
+    text = data.get("text", "")
+    if not text:
+        return jsonify({"status": "error", "message": "Please enter a message to analyze."}), 400
+    res = detect_message_scam(text)
+    return jsonify(res)
 
-        return jsonify({
-            "status": "success",
-            "message": "Feedback recorded."
-        })
-    except Exception as e:
-        return jsonify({
-            "status": "error",
-            "message": str(e)
-        }), 500
+@app.route("/api/detect/email", methods=["POST"])
+def detect_email_route():
+    from backend.services.email_detector import detect_email_scam
+    data = request.get_json(force=True, silent=True) or {}
+    res = detect_email_scam(data.get("subject"), data.get("body", ""), data.get("sender"), data.get("links", []))
+    return jsonify(res)
 
+@app.route("/api/detect/url", methods=["POST"])
+def detect_url_route():
+    from backend.services.url_detector import detect_url_phishing
+    data = request.get_json(force=True, silent=True) or {}
+    url = data.get("url", "")
+    if not url:
+        return jsonify({"status": "error", "message": "Please enter a valid website link."}), 400
+    res = detect_url_phishing(url)
+    return jsonify(res)
+
+@app.route("/api/detect/phone", methods=["POST"])
+def detect_phone_route():
+    from backend.services.phone_detector import detect_phone_risk
+    data = request.get_json(force=True, silent=True) or {}
+    res = detect_phone_risk(data.get("phone_number", ""))
+    return jsonify(res)
+
+@app.route("/api/history", methods=["GET", "DELETE"])
+def history_route():
+    if request.method == "DELETE":
+        clear_all_history(db_path=DB_PATH)
+        return jsonify({"status": "success", "message": "History cleared"})
+    analytics = get_summary_analytics(db_path=DB_PATH)
+    return jsonify({"status": "success", "history": analytics.get("recent_analyses", [])})
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)

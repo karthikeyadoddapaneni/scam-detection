@@ -1,5 +1,6 @@
 """
 CIPHER — Netlify Python Serverless Function Handler
+Routes /api/detect/*, /api/history, and /api/health to backend services.
 """
 
 import os
@@ -7,7 +8,6 @@ import sys
 import json
 import traceback
 
-# Resolve project root & Lambda task directories
 curr_dir = os.path.dirname(os.path.abspath(__file__))
 parent_root = os.path.abspath(os.path.join(curr_dir, "..", ".."))
 
@@ -16,25 +16,20 @@ for p in [parent_root, "/var/task", curr_dir]:
         sys.path.insert(0, p)
 
 try:
-    from src.predict import CipherPredictor
-    from src.explain import generate_explanation
-    from src.url_analyzer import analyze_urls_in_text
-    from src.reputation import ThreatIntelProvider
-    from src.recommendations import get_safety_recommendations
+    from backend.services.message_detector import detect_message_scam
+    from backend.services.email_detector import detect_email_scam
+    from backend.services.url_detector import detect_url_phishing
+    from backend.services.phone_detector import detect_phone_risk
+    from backend.services.qr_detector import detect_qr_code
+    from src.database import get_summary_analytics, clear_all_history
     IMPORT_SUCCESS = True
     IMPORT_ERROR = None
 except Exception as imp_err:
     IMPORT_SUCCESS = False
     IMPORT_ERROR = f"{imp_err}\n{traceback.format_exc()}"
 
-# Predictor singleton
-predictor = None
-
 
 def handler(event, context):
-    """
-    AWS Lambda / Netlify Function Handler Signature.
-    """
     http_method = event.get("httpMethod", "GET")
     path = event.get("path", "")
 
@@ -42,7 +37,7 @@ def handler(event, context):
         "Content-Type": "application/json",
         "Access-Control-Allow-Origin": "*",
         "Access-Control-Allow-Headers": "Content-Type",
-        "Access-Control-Allow-Methods": "GET, POST, OPTIONS"
+        "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS"
     }
 
     if http_method == "OPTIONS":
@@ -53,11 +48,9 @@ def handler(event, context):
             "statusCode": 200,
             "headers": headers,
             "body": json.dumps({
-                "status": "online",
-                "system": "CIPHER",
-                "platform": "Netlify Serverless Functions",
-                "import_status": IMPORT_SUCCESS,
-                "import_error": IMPORT_ERROR
+                "status": "ok",
+                "service": "CIPHER Backend (Netlify Serverless)",
+                "import_status": IMPORT_SUCCESS
             })
         }
 
@@ -71,65 +64,51 @@ def handler(event, context):
             })
         }
 
-    if http_method == "POST":
-        try:
-            body_raw = event.get("body") or "{}"
-            data = json.loads(body_raw)
-            text = data.get("text", "").strip()
+    try:
+        body_raw = event.get("body") or "{}"
+        data = json.loads(body_raw) if isinstance(body_raw, str) and body_raw.strip().startswith("{") else {}
 
-            if not text:
-                return {
-                    "statusCode": 400,
-                    "headers": headers,
-                    "body": json.dumps({"status": "error", "message": "Field 'text' is required."})
-                }
+        # 1. Message Detection
+        if "detect/message" in path or (http_method == "POST" and "text" in data and "url" not in data):
+            result = detect_message_scam(data.get("text", ""))
+            return {"statusCode": 200, "headers": headers, "body": json.dumps(result)}
 
-            global predictor
-            if predictor is None:
-                predictor = CipherPredictor()
+        # 2. Email Detection
+        if "detect/email" in path:
+            result = detect_email_scam(
+                subject=data.get("subject"),
+                body=data.get("body", ""),
+                sender=data.get("sender"),
+                links=data.get("links", [])
+            )
+            return {"statusCode": 200, "headers": headers, "body": json.dumps(result)}
 
-            # 1. Prediction
-            result = predictor.predict(text)
+        # 3. URL Detection
+        if "detect/url" in path or "url" in data:
+            result = detect_url_phishing(data.get("url", data.get("text", "")))
+            return {"statusCode": 200, "headers": headers, "body": json.dumps(result)}
 
-            # 2. URL Inspection & Reputation
-            url_results = analyze_urls_in_text(text)
-            threat_intel = ThreatIntelProvider()
+        # 4. Phone Detection
+        if "detect/phone" in path or "phone_number" in data:
+            result = detect_phone_risk(data.get("phone_number", ""))
+            return {"statusCode": 200, "headers": headers, "body": json.dumps(result)}
 
-            for url_info in url_results:
-                try:
-                    url_info["threat_reputation"] = threat_intel.check_url_reputation(url_info["url"])
-                except Exception:
-                    url_info["threat_reputation"] = {"status": "UNAVAILABLE", "is_malicious": False}
+        # 5. History
+        if "history" in path:
+            if http_method == "DELETE":
+                clear_all_history()
+                return {"statusCode": 200, "headers": headers, "body": json.dumps({"status": "success", "message": "History cleared"})}
+            analytics = get_summary_analytics()
+            return {"statusCode": 200, "headers": headers, "body": json.dumps({"status": "success", "history": analytics.get("recent_analyses", [])})}
 
-            result["url_analysis"] = url_results
+        # Default fallback
+        result = detect_message_scam(data.get("text", ""))
+        return {"statusCode": 200, "headers": headers, "body": json.dumps(result)}
 
-            # 3. Recommendations & Explanation
-            result["recommendations"] = get_safety_recommendations(result["predicted_categories"], url_results)
-            result["explanation"] = generate_explanation(result, text)
-
-            return {
-                "statusCode": 200,
-                "headers": headers,
-                "body": json.dumps({
-                    "status": "success",
-                    "result": result
-                })
-            }
-
-        except Exception as e:
-            tb_str = traceback.format_exc()
-            print(f"Netlify Function error: {e}\n{tb_str}")
-            return {
-                "statusCode": 500,
-                "headers": headers,
-                "body": json.dumps({
-                    "status": "error",
-                    "message": f"{str(e)} — Details: {tb_str[:250]}"
-                })
-            }
-
-    return {
-        "statusCode": 404,
-        "headers": headers,
-        "body": json.dumps({"status": "error", "message": "Endpoint not found"})
-    }
+    except Exception as e:
+        tb_str = traceback.format_exc()
+        return {
+            "statusCode": 500,
+            "headers": headers,
+            "body": json.dumps({"status": "error", "message": str(e), "details": tb_str[:200]})
+        }
