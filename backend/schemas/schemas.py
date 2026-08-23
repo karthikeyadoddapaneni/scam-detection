@@ -33,6 +33,7 @@ class DetectionResponse(BaseModel):
     phone_number: Optional[str] = None
     decoded_content: Optional[str] = None
     content_type: Optional[str] = None
+    detection_sources: Optional[Dict[str, Any]] = None
 
 class HealthResponse(BaseModel):
     status: str = Field("ok", example="ok")

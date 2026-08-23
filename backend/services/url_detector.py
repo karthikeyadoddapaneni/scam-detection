@@ -1,6 +1,8 @@
 """
 CIPHER — URL & Website Phishing Detector Service
-Extracts lexical features, checks domain safety whitelist, and runs Random Forest ML model.
+Combines TWO independent signals:
+  Signal A: ML URL Classifier (Lexical Random Forest Model)
+  Signal B: External URL Reputation & Threat-Intelligence Service
 SAFE: Does not visit or execute submitted URLs.
 """
 
@@ -12,6 +14,7 @@ import pandas as pd
 from typing import Dict, Any
 from backend.utils.risk_engine import RiskEngine
 from backend.training.train_url import extract_url_features, WHITELIST_DOMAINS, SHORTENERS
+from backend.services.reputation_service import get_url_reputation
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL_PATH = os.path.join(BASE_DIR, "models", "url_model.pkl")
@@ -45,65 +48,126 @@ def detect_url_phishing(url_str: str) -> Dict[str, Any]:
     hostname = (parsed.hostname or "").lower()
     path = parsed.path or ""
 
-    # Whitelist protection against false positives for popular banking/shopping sites
+    # Whitelist protection against false positives for popular banking/shopping/tech sites
     is_whitelisted = False
     for wd in WHITELIST_DOMAINS:
         if hostname == wd or hostname.endswith("." + wd):
             is_whitelisted = True
             break
 
-    reasons = []
-    recommendations = []
-
-    # Lexical Rule Indicators
+    # =========================================================================
+    # SIGNAL A: ML Model Inference & Lexical Feature Extraction
+    # =========================================================================
+    ml_reasons = []
     if parsed.scheme.lower() == "http":
-        reasons.append("Unencrypted HTTP protocol connection (sensitive login data can be intercepted).")
+        ml_reasons.append("Unencrypted HTTP protocol connection (sensitive data can be intercepted).")
     if re.match(r"^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$", hostname):
-        reasons.append("Direct IP address host used instead of an authentic registered domain name.")
+        ml_reasons.append("Direct IP address host used instead of registered domain name.")
     if hostname in SHORTENERS:
-        reasons.append("URL shortener service hides the true target destination website.")
+        ml_reasons.append("URL shortener service hides true target destination.")
     if re.search(r"(\.xyz|\.top|\.ml|\.tk|\.ga|\.cf|\.gq|\.site|\.online|\.buzz|\.work|\.ru)$", hostname):
-        reasons.append("Uses a non-standard Top Level Domain frequently associated with disposable phishing sites.")
+        ml_reasons.append("Uses non-standard Top Level Domain frequently used for disposable phishing sites.")
     if len(hostname.split(".")) > 4:
-        reasons.append(f"Excessive subdomain depth detected ({len(hostname.split('.'))} levels).")
+        ml_reasons.append(f"Excessive subdomain depth ({len(hostname.split('.'))} levels).")
     if re.search(r"(paypal|apple|microsoft|netflix|google|amazon|chase|hdfc|sbi|icici)", hostname) and not is_whitelisted:
-        reasons.append("Brand keyword present in unverified domain structure (potential typosquatting / brand spoofing).")
+        ml_reasons.append("Brand keyword present in unverified domain structure (potential brand spoofing).")
 
-    # Feature Extraction & Model Inference
     feats = extract_url_features(full_url)
     X_df = pd.DataFrame([feats])
 
     _load_artifacts()
     if _model is not None:
-        prob = float(_model.predict_proba(X_df)[0][1])
-        base_score = int(prob * 100)
+        ml_prob = float(_model.predict_proba(X_df)[0][1])
+        ml_score = int(ml_prob * 100)
     else:
-        base_score = 30 if reasons else 10
+        ml_score = 30 if ml_reasons else 10
+        ml_prob = ml_score / 100.0
 
-    # Apply Whitelist Override for legitimate major domains
-    if is_whitelisted:
-        base_score = min(15, base_score)
-        reasons = ["Verified authentic top-tier domain."]
+    # =========================================================================
+    # SIGNAL B: External Threat Intelligence & Reputation Service
+    # =========================================================================
+    reputation = get_url_reputation(full_url)
+    is_reputation_threat = reputation.get("is_threat", False)
 
-    if base_score > 70:
+    # =========================================================================
+    # COMBINED RISK ASSESSMENT
+    # =========================================================================
+    reasons = []
+    recommendations = []
+    final_score = ml_score
+    classification = "likely_safe"
+
+    if is_reputation_threat:
+        # Threat Intelligence overrides ML model
+        final_score = max(88, ml_score)
+        classification = "malicious_threat"
+        reasons.append(f"External Threat Intelligence Alert: {reputation.get('details')}")
+        if ml_reasons:
+            reasons.extend(ml_reasons)
+        recommendations = [
+            "Do NOT visit this website or enter any credentials.",
+            "Domain has been flagged by external threat intelligence sources for malicious activity.",
+            "Block or report this URL in your security software."
+        ]
+    elif is_whitelisted:
+        # Whitelisted brand protection
+        final_score = min(15, ml_score)
+        classification = "verified_authentic"
+        reasons.append(f"Verified authentic high-reputation domain ({hostname}).")
+        recommendations = ["Standard digital safety practices apply."]
+    elif ml_score >= 70:
+        # High Risk from ML structural / phishing analysis
+        final_score = ml_score
+        classification = "potential_phishing"
+        reasons.extend(ml_reasons if ml_reasons else ["High-risk phishing structural patterns detected by ML model."])
         recommendations = [
             "Do not enter passwords, OTPs, or financial details on this web page.",
-            "Manually type the official company web address into your browser address bar instead.",
-            "Check for official security certificates before proceeding."
+            "Manually navigate to the official website instead of clicking unknown links."
         ]
-    elif base_score > 40:
-        recommendations = [
-            "Proceed with caution. Verify the browser address bar for correct domain spelling."
-        ]
+    elif ml_score >= 40:
+        final_score = ml_score
+        classification = "suspicious"
+        reasons.extend(ml_reasons)
+        recommendations = ["Proceed with caution. Check browser address bar for subtle misspellings."]
     else:
+        # ML predicts safe, but reputation is unverified
+        final_score = 25
+        classification = "likely_safe"
+        reasons.append("ML lexical analysis shows standard structure.")
+        reasons.append("External threat intelligence: Unable to verify reputation (no active threat report indexed).")
         recommendations = [
-            "Link structure matches standard web conventions."
+            "Link structure matches standard web conventions.",
+            "Always verify unfamiliar links before disclosing sensitive information."
         ]
 
+    # Detection sources breakdown
+    detection_sources = {
+        "ml_model": {
+            "predicted_score": ml_score,
+            "probability_malicious": round(ml_prob, 4),
+            "method": "Random Forest Lexical Analysis",
+            "signals_flagged": ml_reasons
+        },
+        "external_reputation": {
+            "status": reputation.get("status", "UNABLE_TO_VERIFY"),
+            "provider": reputation.get("provider", "Threat Intelligence Feed"),
+            "details": reputation.get("details", "Unable to verify.")
+        },
+        "combined_assessment": {
+            "verdict": RiskEngine.calculate_risk_level(final_score),
+            "final_risk_score": final_score,
+            "classification": classification,
+            "rationale": "Combined ML lexical analysis with external threat intelligence feed."
+        }
+    }
+
     return RiskEngine.build_unified_response(
-        risk_score=min(100, base_score),
+        risk_score=min(100, final_score),
         default_high_class="potentially_dangerous",
-        reasons=reasons if reasons else ["Standard HTTPS encryption and recognized domain layout."],
+        reasons=reasons,
         recommendations=recommendations,
-        extra={"domain": hostname}
+        extra={
+            "domain": hostname,
+            "detection_sources": detection_sources
+        }
     )

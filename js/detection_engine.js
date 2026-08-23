@@ -286,7 +286,9 @@ const CipherDetectionEngine = {
     return this.analyzeTextMessage(messageText);
   },
 
-  // 6. Websites / Links Analysis
+  // 6. Websites / Links Analysis (Client-Side Fallback)
+  // NOTE: This runs ONLY when the backend API is unreachable.
+  // It cannot access external threat intelligence, so it must NEVER claim a URL is safe.
   analyzeWebsiteUrl(urlStr) {
     if (!urlStr || !urlStr.trim()) return this._generateEmptyResult('Website');
     
@@ -301,6 +303,16 @@ const CipherDetectionEngine = {
       const parsed = new URL(url);
       const host = parsed.hostname.toLowerCase();
       const path = parsed.pathname.toLowerCase();
+
+      // Known trusted domains whitelist
+      const trustedDomains = [
+        'google.com', 'youtube.com', 'facebook.com', 'microsoft.com', 'apple.com',
+        'amazon.com', 'wikipedia.org', 'linkedin.com', 'github.com', 'twitter.com',
+        'x.com', 'paypal.com', 'netflix.com', 'hdfcbank.com', 'icicibank.com',
+        'sbi.co.in', 'chase.com', 'wellsfargo.com', 'bankofamerica.com',
+        'reddit.com', 'stackoverflow.com', 'zoom.us', 'dropbox.com', 'spotify.com'
+      ];
+      const isTrusted = trustedDomains.some(d => host === d || host.endsWith('.' + d));
 
       // Protocol check
       if (parsed.protocol === 'http:') {
@@ -339,11 +351,37 @@ const CipherDetectionEngine = {
         riskScore += 15;
       }
 
-      let level = riskScore >= 45 ? 'HIGH' : (riskScore >= 20 ? 'SUSPICIOUS' : 'SAFE');
-      const headline = level === 'HIGH' ? 'High-Risk Website Link' : (level === 'SUSPICIOUS' ? 'Unusual Link Characteristics' : 'Website Link Looks Safe');
+      // Determine risk level
+      let level, headline, subtitle;
+
+      if (isTrusted && riskScore < 20) {
+        // Only trusted well-known domains can be marked safe in fallback mode
+        level = 'SAFE';
+        headline = 'Recognized Trusted Domain';
+        subtitle = `Domain: ${parsed.hostname} — Verified well-known service.`;
+      } else if (riskScore >= 45) {
+        level = 'HIGH';
+        headline = 'High-Risk Website Link';
+        subtitle = `Domain: ${parsed.hostname} — Multiple structural risk indicators detected.`;
+      } else if (riskScore >= 20) {
+        level = 'SUSPICIOUS';
+        headline = 'Unusual Link Characteristics';
+        subtitle = `Domain: ${parsed.hostname} — Suspicious patterns flagged by client-side analysis.`;
+      } else {
+        // KEY FIX: Unknown URLs with no heuristic flags are NOT declared safe.
+        // Without the backend reputation service, we cannot verify safety.
+        level = 'UNABLE_TO_VERIFY';
+        headline = 'Unable to Verify — Reputation Check Unavailable';
+        subtitle = `Domain: ${parsed.hostname} — External threat intelligence could not be consulted.`;
+        flags.push({ icon: 'info', text: 'Client-side heuristic analysis only — external reputation service was not reachable.' });
+        flags.push({ icon: 'info', text: 'CIPHER does not claim this URL is safe without consulting threat intelligence databases.' });
+      }
 
       guidance.push('Never enter passwords, OTPs, or bank card details on unverified external links.');
       guidance.push('Manually type the official web address in your browser instead of clicking unfamiliar links.');
+      if (level === 'UNABLE_TO_VERIFY') {
+        guidance.push('Retry when the CIPHER backend server is available for full threat intelligence analysis.');
+      }
 
       return {
         service: 'Websites',
@@ -351,8 +389,8 @@ const CipherDetectionEngine = {
         riskLevel: level,
         riskMeta: this.RISK_LEVELS[level],
         headline,
-        subtitle: `Domain: ${parsed.hostname} — Safety verification and static structure inspection.`,
-        flags: flags.length ? flags : [{ icon: 'success', text: 'Standard HTTPS encryption and recognized domain structure.' }],
+        subtitle,
+        flags: flags.length ? flags : [{ icon: 'info', text: 'No structural anomalies detected, but external reputation was not verified.' }],
         guidance,
         isHighRisk: level === 'HIGH'
       };

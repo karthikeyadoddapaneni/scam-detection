@@ -28,7 +28,9 @@ SHORTENERS = {"bit.ly", "tinyurl.com", "t.co", "is.gd", "cutt.ly", "buff.ly", "o
 WHITELIST_DOMAINS = {
     "google.com", "youtube.com", "facebook.com", "microsoft.com", "apple.com", "amazon.com",
     "wikipedia.org", "linkedin.com", "github.com", "twitter.com", "paypal.com", "netflix.com",
-    "hdfcbank.com", "icicibank.com", "sbi.co.in", "chase.com", "wellsfargo.com", "bankofamerica.com"
+    "hdfcbank.com", "icicibank.com", "sbi.co.in", "chase.com", "wellsfargo.com", "bankofamerica.com",
+    "stackoverflow.com", "reddit.com", "zoom.us", "dropbox.com", "spotify.com", "whatsapp.com",
+    "telegram.org", "medium.com", "quora.com", "x.com", "instagram.com"
 }
 
 
