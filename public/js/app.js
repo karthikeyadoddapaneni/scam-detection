@@ -33,12 +33,8 @@ const CipherApp = {
       clearTimeout(this.splashTimer);
       this.splashTimer = null;
     }
-    const hasSeenOnboarding = localStorage.getItem('cipher_onboarding_done');
-    if (hasSeenOnboarding) {
-      this.navigateTo('screen-home');
-    } else {
-      this.navigateTo('screen-onboarding');
-    }
+    localStorage.setItem('cipher_onboarding_done', 'true');
+    this.navigateTo('screen-home');
   },
 
   nextOnboarding() {
