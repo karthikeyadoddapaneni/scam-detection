@@ -1,5 +1,5 @@
 """
-SafeGuard AI - Model Training & Evaluation Pipeline
+CIPHER - Model Training & Evaluation Pipeline
 """
 
 import os
@@ -26,6 +26,7 @@ from sklearn.metrics import (
 )
 
 from src.feature_extraction import create_vectorizer, ALL_CATEGORIES
+from src.dataset_loader import build_unified_dataset
 
 # Optional XGBoost import with graceful fallback
 try:
@@ -36,9 +37,12 @@ except ImportError:
 
 
 def load_and_prepare_data(csv_path: str):
-    """Reads demo dataset and encodes multi-label targets."""
+    """Reads dataset and encodes multi-label targets."""
     if not os.path.exists(csv_path):
-        raise FileNotFoundError(f"Dataset file not found at: {csv_path}")
+        if csv_path.endswith("unified_dataset.csv"):
+            build_unified_dataset(output_path=csv_path)
+        else:
+            raise FileNotFoundError(f"Dataset file not found at: {csv_path}")
         
     df = pd.read_csv(csv_path)
     
@@ -53,7 +57,7 @@ def load_and_prepare_data(csv_path: str):
     return df["text"].tolist(), y_encoded, mlb
 
 
-def train_and_evaluate_models(data_path: str = "data/demo_dataset.csv", output_dir: str = "models", results_dir: str = "results"):
+def train_and_evaluate_models(data_path: str = "data/unified_dataset.csv", output_dir: str = "models", results_dir: str = "results"):
     """
     Trains multiple ML models (Logistic Regression, Calibrated SVM, Random Forest, GBDT/XGBoost),
     evaluates research metrics, saves artifacts and reports.
@@ -61,7 +65,10 @@ def train_and_evaluate_models(data_path: str = "data/demo_dataset.csv", output_d
     os.makedirs(output_dir, exist_ok=True)
     os.makedirs(results_dir, exist_ok=True)
     
-    print("[+] Loading dataset...")
+    if not os.path.exists(data_path) and "unified_dataset.csv" in data_path:
+        build_unified_dataset(output_path=data_path)
+        
+    print(f"[+] Loading dataset from {data_path}...")
     texts, Y, mlb = load_and_prepare_data(data_path)
     print(f"Dataset loaded: {len(texts)} samples, {Y.shape[1]} target classes.")
     

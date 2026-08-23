@@ -1,5 +1,5 @@
 """
-SafeGuard AI - Threat Intelligence & Reputation Interface
+CIPHER - Threat Intelligence & Reputation Interface
 """
 
 import os
@@ -12,7 +12,7 @@ class ThreatIntelProvider:
     APIs (e.g. VirusTotal, AbuseIPDB, Google Safe Browsing, AlienVault OTX).
     """
     def __init__(self, api_key: Optional[str] = None):
-        self.api_key = api_key or os.getenv("SAFEGUARD_INTEL_API_KEY")
+        self.api_key = api_key or os.getenv("CIPHER_INTEL_API_KEY")
         
     def check_ip_reputation(self, ip_address: str) -> Dict[str, Any]:
         """Queries external IP reputation feed if key is present."""

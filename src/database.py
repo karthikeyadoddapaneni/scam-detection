@@ -1,5 +1,5 @@
 """
-SafeGuard AI - Database & User Feedback Storage Engine
+CIPHER - Database & User Feedback Storage Engine
 """
 
 import os
@@ -9,9 +9,9 @@ from datetime import datetime
 from typing import Dict, List, Any
 
 if os.environ.get("VERCEL") or not os.access(".", os.W_OK):
-    DB_PATH = "/tmp/safeguard_ai.db"
+    DB_PATH = "/tmp/cipher.db"
 else:
-    DB_PATH = "safeguard_ai.db"
+    DB_PATH = "cipher.db"
 
 
 def get_connection(db_path: str = None) -> sqlite3.Connection:

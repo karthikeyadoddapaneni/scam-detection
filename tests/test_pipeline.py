@@ -1,5 +1,5 @@
 """
-SafeGuard AI — Pipeline Test Suite
+CIPHER — Pipeline Test Suite
 """
 
 import os
@@ -7,11 +7,11 @@ import unittest
 from src.preprocessing import clean_text, preprocess_tokens
 from src.feature_extraction import extract_heuristic_indicators
 from src.url_analyzer import analyze_urls_in_text
-from src.predict import SafeguardPredictor
+from src.predict import CipherPredictor
 from src.database import init_db, log_analysis, get_summary_analytics, DB_PATH
 
 
-class TestSafeguardPipeline(unittest.TestCase):
+class TestCipherPipeline(unittest.TestCase):
 
     def test_preprocessing(self):
         text = "URGENT: Send your OTP to http://bank-update.com immediately!"
@@ -36,7 +36,7 @@ class TestSafeguardPipeline(unittest.TestCase):
         self.assertTrue(any(u["is_shortened"] for u in urls))
 
     def test_prediction_engine(self):
-        predictor = SafeguardPredictor()
+        predictor = CipherPredictor()
         test_msg = "Pay me ₹10,000 or I will publish your private intimate photos online."
         res = predictor.predict(test_msg)
         self.assertIn("risk_score", res)
@@ -45,42 +45,42 @@ class TestSafeguardPipeline(unittest.TestCase):
         self.assertTrue("BLACKMAIL" in categories or "FINANCIAL_COERCION" in categories or "THREAT" in categories)
 
     def test_malware_url_detection(self):
-        predictor = SafeguardPredictor()
+        predictor = CipherPredictor()
         malware_url_msg = "http://suspicious-malware-site.xyz/download.exe"
         res = predictor.predict(malware_url_msg)
         self.assertGreaterEqual(res["risk_score"], 80)
         self.assertNotEqual(res["predicted_categories"][0]["category"], "SAFE")
 
     def test_safe_message_zero_risk(self):
-        predictor = SafeguardPredictor()
+        predictor = CipherPredictor()
         safe_msg = "Hello how are you doing today"
         res = predictor.predict(safe_msg)
         self.assertEqual(res["risk_score"], 0)
         self.assertEqual(res["predicted_categories"][0]["category"], "SAFE")
 
     def test_digital_arrest_detection(self):
-        predictor = SafeguardPredictor()
+        predictor = CipherPredictor()
         msg = "NOTICE: You are under Digital Arrest by Cyber Crime Bureau. Keep camera ON and pay ₹1,00,000 bail fee."
         res = predictor.predict(msg)
         self.assertGreaterEqual(res["risk_score"], 80)
         self.assertNotEqual(res["predicted_categories"][0]["category"], "SAFE")
 
     def test_high_risk_phone_number(self):
-        predictor = SafeguardPredictor()
+        predictor = CipherPredictor()
         msg = "WhatsApp call from Unknown Number +92 312 8472910 claiming to be Police Inspector."
         res = predictor.predict(msg)
         self.assertGreaterEqual(res["risk_score"], 70)
         self.assertNotEqual(res["predicted_categories"][0]["category"], "SAFE")
 
     def test_qr_payment_scam(self):
-        predictor = SafeguardPredictor()
+        predictor = CipherPredictor()
         msg = "Scan this QR code to receive ₹10,000 refund in your Google Pay account immediately."
         res = predictor.predict(msg)
         self.assertGreaterEqual(res["risk_score"], 75)
         self.assertNotEqual(res["predicted_categories"][0]["category"], "SAFE")
 
     def test_database_logging(self):
-        test_db = "test_safeguard_temp.db"
+        test_db = "test_cipher_temp.db"
         if os.path.exists(test_db):
             try:
                 os.remove(test_db)

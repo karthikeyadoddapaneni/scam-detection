@@ -1,5 +1,5 @@
 """
-SafeGuard AI - Prediction & Risk Calculation Engine
+CIPHER - Prediction & Risk Calculation Engine
 """
 
 import os
@@ -13,7 +13,7 @@ from src.url_analyzer import analyze_urls_in_text
 from src.train import train_and_evaluate_models
 
 
-class SafeguardPredictor:
+class CipherPredictor:
     def __init__(self, model_dir: str = "models", data_path: str = "data/demo_dataset.csv"):
         base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         if not os.path.isabs(model_dir):
@@ -248,7 +248,7 @@ class SafeguardPredictor:
 
 
 if __name__ == "__main__":
-    predictor = SafeguardPredictor()
+    predictor = CipherPredictor()
     test_msg = "Pay me ₹10,000 or I will publish your private photos."
     res = predictor.predict(test_msg)
     print("Test Prediction:")

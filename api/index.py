@@ -1,5 +1,5 @@
 """
-SafeGuard AI — Vercel Serverless Entry Point & Flask Web Interface
+CIPHER — Vercel Serverless Entry Point & Flask Web Interface
 """
 
 import os
@@ -11,8 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from flask import Flask, request, jsonify, render_template_string
 
-# Import SafeGuard AI modules
-from src.predict import SafeguardPredictor
+# Import CIPHER modules
+from src.predict import CipherPredictor
 from src.explain import generate_explanation
 from src.url_analyzer import analyze_urls_in_text
 from src.reputation import ThreatIntelProvider
@@ -23,13 +23,13 @@ app = Flask(__name__)
 
 # Initialize predictor singleton
 try:
-    predictor = SafeguardPredictor()
+    predictor = CipherPredictor()
 except Exception as e:
     print(f"Warning: Model initialization delayed: {e}")
     predictor = None
 
 # Ephemeral database path for serverless environment
-DB_PATH = "/tmp/safeguard_ai.db" if os.environ.get("VERCEL") else "safeguard_ai.db"
+DB_PATH = "/tmp/cipher.db" if os.environ.get("VERCEL") else "cipher.db"
 HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -798,7 +798,7 @@ def handle_exception(e):
 @app.route("/api/index", methods=["GET"])
 @app.route("/api/index.py", methods=["GET"])
 def home():
-    """Renders SafeGuard AI web interface."""
+    """Renders CIPHER web interface."""
     return render_template_string(HTML_TEMPLATE)
 
 
@@ -808,7 +808,7 @@ def health():
     """API health status endpoint."""
     return jsonify({
         "status": "online",
-        "system": "SafeGuard AI",
+        "system": "CIPHER",
         "deployment": "Vercel Serverless",
         "version": "1.0.0"
     })
@@ -829,7 +829,7 @@ def analyze_endpoint():
 
         global predictor
         if predictor is None:
-            predictor = SafeguardPredictor()
+            predictor = CipherPredictor()
 
         # 1. Core Threat Prediction
         result = predictor.predict(text)

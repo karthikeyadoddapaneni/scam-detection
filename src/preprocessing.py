@@ -1,5 +1,5 @@
 """
-SafeGuard AI - Text Preprocessing and Normalization Module
+CIPHER - Text Preprocessing and Normalization Module
 """
 
 import re

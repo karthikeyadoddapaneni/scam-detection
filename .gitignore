@@ -12,3 +12,8 @@ env/
 .ipynb_checkpoints/
 results/*.png
 results/*.csv
+data/CEAS_08.csv
+data/MUD_malicious_urls_2026_V2.csv
+data/PhiUSIIL_Phishing_URL_Dataset.csv
+data/spam.csv
+data/unified_dataset.csv

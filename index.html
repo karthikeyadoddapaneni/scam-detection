@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CIPHER — Online Fraud & Digital Threat Detection</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+
+  <!-- Outer Mobile Viewport Shell (Simulates Clean Smartphone Device Frame) -->
+  <div class="cipher-viewport-shell">
+    
+    <!-- Device Status Bar -->
+    <div class="cipher-device-status-bar">
+      <span>9:41</span>
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <span style="font-size: 11px;">5G</span>
+        <span>􀛨</span>
+        <button onclick="CipherApp.toggleViewportFrame()" title="Toggle Fullscreen" style="background: none; border: none; cursor: pointer; font-size: 13px; color: var(--cipher-navy-900); padding: 0 4px;">⛶</button>
+      </div>
+    </div>
+
+    <!-- Main Scrollable App Container -->
+    <div class="cipher-app-container">
+
+      <!-- ==========================================
+           1. SPLASH SCREEN
+           ========================================== -->
+      <div id="screen-splash" class="cipher-screen active">
+        <div class="splash-cipher-animation">
+          <div class="splash-cipher-pulse"></div>
+          <div class="splash-cipher-particles"></div>
+          <div id="splash-logo-target"></div>
+        </div>
+        <h1 class="splash-brand-title">CIPHER</h1>
+        <p class="splash-brand-tagline">Click with confidence.</p>
+      </div>
+
+      <!-- ==========================================
+           2. ONBOARDING SCREEN
+           ========================================== -->
+      <div id="screen-onboarding" class="cipher-screen">
+        <div style="display: flex; justify-content: flex-end;">
+          <button onclick="CipherApp.completeOnboarding()" style="background: none; border: none; color: var(--cipher-muted); font-size: 14px; font-weight: 600; cursor: pointer;">Skip</button>
+        </div>
+
+        <!-- Slide 1 -->
+        <div class="onboarding-slide active" id="onboard-slide-1">
+          <div class="onboarding-illustration-box">
+            <div style="font-size: 68px;">🛡️</div>
+          </div>
+          <h2 class="onboarding-title">Know before you click.</h2>
+          <p class="onboarding-desc">Check suspicious messages, links, numbers, calls and files before interacting with them.</p>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="onboarding-slide" id="onboard-slide-2">
+          <div class="onboarding-illustration-box">
+            <div style="font-size: 68px;">🔍</div>
+          </div>
+          <h2 class="onboarding-title">One app. Multiple checks.</h2>
+          <p class="onboarding-desc">Protect yourself across calls, messages, websites, QR codes, images and more.</p>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="onboarding-slide" id="onboard-slide-3">
+          <div class="onboarding-illustration-box">
+            <div style="font-size: 68px;">🤝</div>
+          </div>
+          <h2 class="onboarding-title">Your digital safety companion.</h2>
+          <p class="onboarding-desc">CIPHER helps you understand potential risks in simple language without complicated jargon.</p>
+        </div>
+
+        <!-- Controls -->
+        <div>
+          <div class="onboarding-indicators">
+            <div class="onboarding-dot active"></div>
+            <div class="onboarding-dot"></div>
+            <div class="onboarding-dot"></div>
+          </div>
+          <button class="btn-primary" onclick="CipherApp.nextOnboarding()">Continue</button>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           3. HOME DASHBOARD
+           ========================================== -->
+      <div id="screen-home" class="cipher-screen">
+        
+        <!-- Header -->
+        <div class="home-header" style="display: flex; justify-content: space-between; align-items: flex-start;">
+          <div>
+            <div class="home-greeting">Hi there 👋</div>
+            <h1 class="home-headline">Stay one step ahead.</h1>
+            <p class="home-subtext">Check before you click, answer, scan or share.</p>
+          </div>
+          <div id="home-logo-icon-target"></div>
+        </div>
+
+        <!-- Security Status Card (Subtle Blue Gradient) -->
+        <div class="security-status-card">
+          <div class="status-card-badge">
+            <span>🛡️</span> You’re protected
+          </div>
+          <h3 class="status-card-title">Your security status</h3>
+          <p class="status-card-desc">Your CIPHER security checks are active and ready to verify any digital request.</p>
+          <button class="status-card-btn" onclick="CipherApp.switchTab('alerts')">
+            <span>View security status</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <!-- Quick Check Section -->
+        <div class="quick-check-section">
+          <div class="section-label">Quick Check</div>
+          <div class="start-check-hero-btn" onclick="CipherApp.openQuickCheckSheet()">
+            <div class="start-check-left">
+              <div class="start-check-plus-badge">+</div>
+              <div>
+                <div class="start-check-title">Start a check</div>
+                <div class="start-check-subtitle">What do you want to verify?</div>
+              </div>
+            </div>
+            <div style="font-size: 18px; color: var(--cipher-blue-600); font-weight: 700;">→</div>
+          </div>
+        </div>
+
+        <!-- Detect a Threat (10 Services Grid) -->
+        <div class="section-label">Detect a threat</div>
+        <div class="detection-grid">
+          
+          <!-- 01 Text Messages -->
+          <div class="detection-card" onclick="CipherApp.openDetector('messages')">
+            <div class="service-icon-wrap">💬</div>
+            <div class="service-content">
+              <div class="service-title">Text Messages</div>
+              <div class="service-desc">Check SMS for suspicious links, scams and fraudulent requests.</div>
+            </div>
+            <div class="service-arrow">→</div>
+          </div>
+
+          <!-- 02 Phone Calls -->
+          <div class="detection-card" onclick="CipherApp.openDetector('phone_calls')">
+            <div class="service-icon-wrap">📞</div>
+            <div class="service-content">
+              <div class="service-title">Phone Calls</div>
+              <div class="service-desc">Identify warning signs in suspicious or unexpected calls.</div>
+            </div>
+            <div class="service-arrow">→</div>
+          </div>
+
+          <!-- 03 Unknown Numbers -->
+          <div class="detection-card" onclick="CipherApp.openDetector('unknown_numbers')">
+            <div class="service-icon-wrap">🔢</div>
+            <div class="service-content">
+              <div class="service-title">Unknown Numbers</div>
+              <div class="service-desc">Check unfamiliar numbers for possible spam or fraud risk.</div>
+            </div>
+            <div class="service-arrow">→</div>
+          </div>
+
+          <!-- 04 WhatsApp Calls -->
+          <div class="detection-card" onclick="CipherApp.openDetector('whatsapp_calls')">
+            <div class="service-icon-wrap">📲</div>
+            <div class="service-content">
+              <div class="service-title">WhatsApp Calls</div>
+              <div class="service-desc">Check suspicious WhatsApp calls and scam indicators.</div>
+            </div>
+            <div class="service-arrow">→</div>
+          </div>
+
+          <!-- 05 WhatsApp Texts -->
+          <div class="detection-card" onclick="CipherApp.openDetector('whatsapp_texts')">
+            <div class="service-icon-wrap">📩</div>
+            <div class="service-content">
+              <div class="service-title">WhatsApp Texts</div>
+              <div class="service-desc">Analyze suspicious messages, links and requests.</div>
+            </div>
+            <div class="service-arrow">→</div>
+          </div>
+
+          <!-- 06 Websites -->
+          <div class="detection-card" onclick="CipherApp.openDetector('websites')">
+            <div class="service-icon-wrap">🌐</div>
+            <div class="service-content">
+              <div class="service-title">Websites</div>
+              <div class="service-desc">Check a URL before opening or sharing it.</div>
+            </div>
+            <div class="service-arrow">→</div>
+          </div>
+
+          <!-- 07 QR Codes -->
+          <div class="detection-card" onclick="CipherApp.openDetector('qr_codes')">
+            <div class="service-icon-wrap">📷</div>
+            <div class="service-content">
+              <div class="service-title">QR Codes</div>
+              <div class="service-desc">Scan a QR code and check its destination before opening.</div>
+            </div>
+            <div class="service-arrow">→</div>
+          </div>
+
+          <!-- 08 Images -->
+          <div class="detection-card" onclick="CipherApp.openDetector('images')">
+            <div class="service-icon-wrap">🖼️</div>
+            <div class="service-content">
+              <div class="service-title">Images</div>
+              <div class="service-desc">Analyze screenshots, payment receipts and visual requests.</div>
+            </div>
+            <div class="service-arrow">→</div>
+          </div>
+
+          <!-- 09 Voice Detection -->
+          <div class="detection-card" onclick="CipherApp.openDetector('voice')">
+            <div class="service-icon-wrap">🎙️</div>
+            <div class="service-content">
+              <div class="service-title">Voice Detection</div>
+              <div class="service-desc">Analyze audio for potential deception or impersonation.</div>
+            </div>
+            <div class="service-arrow">→</div>
+          </div>
+
+          <!-- 10 Virus & File Alerts -->
+          <div class="detection-card" onclick="CipherApp.openDetector('virus_files')">
+            <div class="service-icon-wrap">📁</div>
+            <div class="service-content">
+              <div class="service-title">Virus & File Alerts</div>
+              <div class="service-desc">Check suspicious files, downloads and potential risks.</div>
+            </div>
+            <div class="service-arrow">→</div>
+          </div>
+
+        </div>
+
+        <!-- Popular Checks Fast Chips -->
+        <div class="section-label">Popular checks</div>
+        <div class="popular-checks-grid">
+          <div class="popular-check-chip" onclick="CipherApp.openDetector('websites')">
+            <span>🌐</span> Check a link
+          </div>
+          <div class="popular-check-chip" onclick="CipherApp.openDetector('unknown_numbers')">
+            <span>🔢</span> Check a number
+          </div>
+          <div class="popular-check-chip" onclick="CipherApp.openDetector('qr_codes')">
+            <span>📷</span> Scan QR
+          </div>
+          <div class="popular-check-chip" onclick="CipherApp.openDetector('messages')">
+            <span>💬</span> Analyze message
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ==========================================
+           4. DETECT TAB (SERVICES LIST VIEW)
+           ========================================== -->
+      <div id="screen-detect" class="cipher-screen">
+        <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 4px;">Detection Services</h2>
+        <p style="font-size: 13px; color: var(--cipher-muted); margin-bottom: 20px;">Choose a verification service to inspect content safely.</p>
+        <div class="detection-grid">
+          <div class="detection-card" onclick="CipherApp.openDetector('messages')">
+            <div class="service-icon-wrap">💬</div>
+            <div class="service-content">
+              <div class="service-title">Text Messages</div>
+              <div class="service-desc">SMS & message link scam analyzer.</div>
+            </div>
+            <div class="service-arrow">→</div>
+          </div>
+          <div class="detection-card" onclick="CipherApp.openDetector('phone_calls')">
+            <div class="service-icon-wrap">📞</div>
+            <div class="service-content">
+              <div class="service-title">Phone Calls</div>
+              <div class="service-desc">Spoken extortion and imposter scripts.</div>
+            </div>
+            <div class="service-arrow">→</div>
+          </div>
+          <div class="detection-card" onclick="CipherApp.openDetector('unknown_numbers')">
+            <div class="service-icon-wrap">🔢</div>
+            <div class="service-content">
+              <div class="service-title">Unknown Numbers</div>
+              <div class="service-desc">Caller reputation & spam pattern lookup.</div>
+            </div>
+            <div class="service-arrow">→</div>
+          </div>
+          <div class="detection-card" onclick="CipherApp.openDetector('websites')">
+            <div class="service-icon-wrap">🌐</div>
+            <div class="service-content">
+              <div class="service-title">Websites</div>
+              <div class="service-desc">URL phishing & domain safety scanner.</div>
+            </div>
+            <div class="service-arrow">→</div>
+          </div>
+          <div class="detection-card" onclick="CipherApp.openDetector('qr_codes')">
+            <div class="service-icon-wrap">📷</div>
+            <div class="service-content">
+              <div class="service-title">QR Codes</div>
+              <div class="service-desc">Camera QR scanner & payment link check.</div>
+            </div>
+            <div class="service-arrow">→</div>
+          </div>
+          <div class="detection-card" onclick="CipherApp.openDetector('images')">
+            <div class="service-icon-wrap">🖼️</div>
+            <div class="service-content">
+              <div class="service-title">Images & Screenshots</div>
+              <div class="service-desc">Payment receipts & chat OCR inspector.</div>
+            </div>
+            <div class="service-arrow">→</div>
+          </div>
+          <div class="detection-card" onclick="CipherApp.openDetector('voice')">
+            <div class="service-icon-wrap">🎙️</div>
+            <div class="service-content">
+              <div class="service-title">Voice Detection</div>
+              <div class="service-desc">Live audio waveform & synthetic voice check.</div>
+            </div>
+            <div class="service-arrow">→</div>
+          </div>
+          <div class="detection-card" onclick="CipherApp.openDetector('virus_files')">
+            <div class="service-icon-wrap">📁</div>
+            <div class="service-content">
+              <div class="service-title">Virus & File Alerts</div>
+              <div class="service-desc">Executable & macro file checker.</div>
+            </div>
+            <div class="service-arrow">→</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           5. INTERACTIVE DETECTOR TOOLS
+           ========================================== -->
+      
+      <!-- TOOL: Text Messages -->
+      <div id="screen-tool-messages" class="cipher-screen">
+        <div class="detector-header">
+          <button class="back-btn" onclick="CipherApp.switchTab('home')">←</button>
+          <div>
+            <div class="detector-title">Text Messages</div>
+            <div style="font-size: 12px; color: var(--cipher-muted);">Check SMS for links, scams and fraud</div>
+          </div>
+        </div>
+        <div class="detector-card-body">
+          <label class="input-label">Paste message text</label>
+          <textarea id="input-message-text" class="cipher-textarea" placeholder="e.g. 'Your bank account will be blocked today. Send OTP immediately...'"></textarea>
+          
+          <div style="margin: 12px 0 16px 0;">
+            <div style="font-size: 11.5px; font-weight: 700; color: var(--cipher-muted); margin-bottom: 6px;">Sample scenarios:</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              <button onclick="document.getElementById('input-message-text').value = 'URGENT: Your HDFC bank account is suspended. Verify credentials at http://192.168.1.1/login'" style="font-size: 11px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--cipher-slate-200); background: #FFF; cursor: pointer;">🚨 Phishing OTP</button>
+              <button onclick="document.getElementById('input-message-text').value = 'Pay me ₹50,000 in Bitcoin within 24 hours or I will publish your private intimate photos.'" style="font-size: 11px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--cipher-slate-200); background: #FFF; cursor: pointer;">💥 Blackmail</button>
+              <button onclick="document.getElementById('input-message-text').value = 'Congratulations! You won $1,000,000 in the lottery! Click http://bit.ly/prize to claim now.'" style="font-size: 11px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--cipher-slate-200); background: #FFF; cursor: pointer;">🎁 Prize Scam</button>
+              <button onclick="document.getElementById('input-message-text').value = 'Hey, let us catch up for lunch today at 1 PM near the office.'" style="font-size: 11px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--cipher-slate-200); background: #FFF; cursor: pointer;">🟢 Safe Message</button>
+            </div>
+          </div>
+
+          <button class="btn-primary" onclick="CipherApp.runMessageCheck(document.getElementById('input-message-text').value)">Check message</button>
+          <div class="privacy-badge-note">
+            <span>🔒</span>
+            <div><strong>Your privacy matters.</strong> Only upload content you’re comfortable analyzing. Content is checked locally in your session.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOOL: Phone Calls -->
+      <div id="screen-tool-phone-calls" class="cipher-screen">
+        <div class="detector-header">
+          <button class="back-btn" onclick="CipherApp.switchTab('home')">←</button>
+          <div>
+            <div class="detector-title">Phone Calls</div>
+            <div style="font-size: 12px; color: var(--cipher-muted);">Identify verbal scam scripts</div>
+          </div>
+        </div>
+        <div class="detector-card-body">
+          <label class="input-label">What did the caller claim or ask?</label>
+          <input type="text" id="input-call-claim" class="cipher-input" placeholder="e.g. Police department demanding fine payment, or bank KYC update" style="margin-bottom: 12px;">
+          
+          <label class="input-label">Additional notes / requested action</label>
+          <textarea id="input-call-notes" class="cipher-textarea" placeholder="e.g. Asked to install AnyDesk or transfer funds to a safe account"></textarea>
+          
+          <button class="btn-primary" style="margin-top: 16px;" onclick="CipherApp.runPhoneCallCheck(document.getElementById('input-call-claim').value, document.getElementById('input-call-notes').value)">Check call</button>
+        </div>
+      </div>
+
+      <!-- TOOL: Unknown Numbers -->
+      <div id="screen-tool-unknown-numbers" class="cipher-screen">
+        <div class="detector-header">
+          <button class="back-btn" onclick="CipherApp.switchTab('home')">←</button>
+          <div>
+            <div class="detector-title">Unknown Numbers</div>
+            <div style="font-size: 12px; color: var(--cipher-muted);">Look up spam and fraud risk</div>
+          </div>
+        </div>
+        <div class="detector-card-body">
+          <label class="input-label">Enter phone number</label>
+          <input type="tel" id="input-phone-number" class="cipher-input" placeholder="e.g. +91 98210 44812 or +1 876 555 0192" style="margin-bottom: 16px;">
+          <button class="btn-primary" onclick="CipherApp.runNumberCheck(document.getElementById('input-phone-number').value)">Analyze number</button>
+        </div>
+      </div>
+
+      <!-- TOOL: WhatsApp Calls & Texts -->
+      <div id="screen-tool-whatsapp-calls" class="cipher-screen">
+        <div class="detector-header">
+          <button class="back-btn" onclick="CipherApp.switchTab('home')">←</button>
+          <div>
+            <div class="detector-title">WhatsApp Calls</div>
+            <div style="font-size: 12px; color: var(--cipher-muted);">Analyze suspicious app call</div>
+          </div>
+        </div>
+        <div class="detector-card-body">
+          <label class="input-label">Caller details / claim</label>
+          <input type="text" id="input-wa-claim" class="cipher-input" placeholder="e.g. International unknown video call or recruiter offer" style="margin-bottom: 16px;">
+          <button class="btn-primary" onclick="CipherApp.runPhoneCallCheck(document.getElementById('input-wa-claim').value, 'WhatsApp call')">Analyze call</button>
+        </div>
+      </div>
+
+      <div id="screen-tool-whatsapp-texts" class="cipher-screen">
+        <div class="detector-header">
+          <button class="back-btn" onclick="CipherApp.switchTab('home')">←</button>
+          <div>
+            <div class="detector-title">WhatsApp Texts</div>
+            <div style="font-size: 12px; color: var(--cipher-muted);">Analyze chat or payment request</div>
+          </div>
+        </div>
+        <div class="detector-card-body">
+          <label class="input-label">Paste message or chat transcript</label>
+          <textarea id="input-wa-text" class="cipher-textarea" placeholder="e.g. 'Hi Mom, lost my phone wire $500 urgently' or part-time job offer"></textarea>
+          <button class="btn-primary" style="margin-top: 16px;" onclick="CipherApp.runMessageCheck(document.getElementById('input-wa-text').value)">Analyze message</button>
+        </div>
+      </div>
+
+      <!-- TOOL: Websites -->
+      <div id="screen-tool-websites" class="cipher-screen">
+        <div class="detector-header">
+          <button class="back-btn" onclick="CipherApp.switchTab('home')">←</button>
+          <div>
+            <div class="detector-title">Check a website</div>
+            <div style="font-size: 12px; color: var(--cipher-muted);">Know where a link leads before you open it</div>
+          </div>
+        </div>
+        <div class="detector-card-body">
+          <label class="input-label">Paste website link</label>
+          <input type="url" id="input-website-url" class="cipher-input" placeholder="e.g. https://example.com or http://192.168.1.1/login" style="margin-bottom: 12px;">
+          
+          <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+            <button onclick="document.getElementById('input-website-url').value = 'http://192.168.1.1/login-verify'" style="font-size: 11px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--cipher-slate-200); background: #FFF; cursor: pointer;">🚨 Phishing IP</button>
+            <button onclick="document.getElementById('input-website-url').value = 'http://bit.ly/bank-security-update'" style="font-size: 11px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--cipher-slate-200); background: #FFF; cursor: pointer;">⚠️ Shortener Link</button>
+            <button onclick="document.getElementById('input-website-url').value = 'https://amazon.com/orders'" style="font-size: 11px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--cipher-slate-200); background: #FFF; cursor: pointer;">🟢 Safe Link</button>
+          </div>
+
+          <button class="btn-primary" onclick="CipherApp.runWebsiteCheck(document.getElementById('input-website-url').value)">Scan website</button>
+        </div>
+      </div>
+
+      <!-- TOOL: QR Codes -->
+      <div id="screen-tool-qr-codes" class="cipher-screen">
+        <div class="detector-header">
+          <button class="back-btn" onclick="CipherApp.switchTab('home')">←</button>
+          <div>
+            <div class="detector-title">Scan a QR code</div>
+            <div style="font-size: 12px; color: var(--cipher-muted);">We’ll check where it leads before you open it</div>
+          </div>
+        </div>
+        <div class="detector-card-body">
+          <div class="qr-scanner-box">
+            <video id="qr-video-feed" playsinline></video>
+            <div class="qr-target-frame"></div>
+          </div>
+          <p style="font-size: 12px; text-align: center; color: var(--cipher-muted); margin-bottom: 16px;">Keep the QR code inside the frame</p>
+          
+          <div style="font-size: 12px; font-weight: 700; color: var(--cipher-navy-800); margin-bottom: 8px;">Or test with sample QR payloads:</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px;">
+            <button class="btn-secondary" style="font-size: 12px; padding: 8px;" onclick="CipherApp.runQrCheck(CipherQRScanner.decodePreset('phishing_url'))">Phishing QR</button>
+            <button class="btn-secondary" style="font-size: 12px; padding: 8px;" onclick="CipherApp.runQrCheck(CipherQRScanner.decodePreset('upi_payment'))">Payment UPI QR</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOOL: Images & Screenshots -->
+      <div id="screen-tool-images" class="cipher-screen">
+        <div class="detector-header">
+          <button class="back-btn" onclick="CipherApp.switchTab('home')">←</button>
+          <div>
+            <div class="detector-title">Analyze an image</div>
+            <div style="font-size: 12px; color: var(--cipher-muted);">Upload a screenshot, payment receipt or image</div>
+          </div>
+        </div>
+        <div class="detector-card-body">
+          <div style="border: 2px dashed var(--cipher-blue-200); border-radius: var(--radius-md); padding: 32px 20px; text-align: center; background: var(--cipher-slate-50); margin-bottom: 16px;">
+            <div style="font-size: 38px; margin-bottom: 8px;">🖼️</div>
+            <div style="font-size: 14px; font-weight: 700; color: var(--cipher-navy-900);">Upload screenshot or photo</div>
+            <div style="font-size: 12px; color: var(--cipher-muted); margin-top: 4px;">Supports PNG, JPG, WEBP</div>
+          </div>
+          <button class="btn-primary" onclick="CipherApp.runImageCheck('payment_receipt_screenshot.png', 'fake bank receipt transfer')">Analyze uploaded image</button>
+        </div>
+      </div>
+
+      <!-- TOOL: Voice Detection -->
+      <div id="screen-tool-voice" class="cipher-screen">
+        <div class="detector-header">
+          <button class="back-btn" onclick="CipherApp.switchTab('home')">←</button>
+          <div>
+            <div class="detector-title">Analyze suspicious audio</div>
+            <div style="font-size: 12px; color: var(--cipher-muted);">Upload or record audio for analysis</div>
+          </div>
+        </div>
+        <div class="detector-card-body">
+          <canvas id="voice-waveform-canvas" class="waveform-canvas" width="360" height="90"></canvas>
+          <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+            <button class="btn-primary" id="btn-start-record" onclick="CipherAudioAnalyzer.startRecording('voice-waveform-canvas')">🔴 Start Recording</button>
+            <button class="btn-secondary" id="btn-stop-record" onclick="const d = CipherAudioAnalyzer.stopRecording(); CipherApp.runVoiceCheck(d, 'family emergency cash transfer')">Stop & Analyze</button>
+          </div>
+          <p style="font-size: 11.5px; color: var(--cipher-muted); line-height: 1.4;">CIPHER evaluates acoustic variance, synthetic cadence, and emergency distress scam scripts.</p>
+        </div>
+      </div>
+
+      <!-- TOOL: Virus & File Alerts -->
+      <div id="screen-tool-virus-files" class="cipher-screen">
+        <div class="detector-header">
+          <button class="back-btn" onclick="CipherApp.switchTab('home')">←</button>
+          <div>
+            <div class="detector-title">Virus & File Alerts</div>
+            <div style="font-size: 12px; color: var(--cipher-muted);">Check suspicious files and downloads</div>
+          </div>
+        </div>
+        <div class="detector-card-body">
+          <div style="border: 2px dashed var(--cipher-blue-200); border-radius: var(--radius-md); padding: 32px 20px; text-align: center; background: var(--cipher-slate-50); margin-bottom: 16px;">
+            <div style="font-size: 38px; margin-bottom: 8px;">📁</div>
+            <div style="font-size: 14px; font-weight: 700; color: var(--cipher-navy-900);">Select file to scan</div>
+            <div style="font-size: 12px; color: var(--cipher-muted); margin-top: 4px;">Inspects file header, double extensions & macros</div>
+          </div>
+          <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+            <button class="btn-secondary" style="font-size: 12px;" onclick="CipherApp.runFileCheck('urgent_invoice.pdf.exe', 45000)">Test Dangerous File</button>
+            <button class="btn-secondary" style="font-size: 12px;" onclick="CipherApp.runFileCheck('quarterly_report.pdf', 120000)">Test Safe Document</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           6. RESULT SCREENS (SAFE, SUSPICIOUS, HIGH RISK)
+           ========================================== -->
+      <div id="screen-results" class="cipher-screen">
+        <div class="result-header-badge-wrap">
+          <div id="result-badge-container"></div>
+          <h2 class="result-main-headline" id="result-headline">Risk Assessment</h2>
+          <p class="result-subtitle" id="result-subtitle">Summary of findings</p>
+        </div>
+
+        <!-- Reasons Card -->
+        <div class="result-reasons-card">
+          <div class="result-section-heading">Why CIPHER flagged this</div>
+          <ul class="reasons-list" id="result-flags-list"></ul>
+        </div>
+
+        <!-- What You Should Do Card -->
+        <div class="result-reasons-card">
+          <div class="result-section-heading">What you should do</div>
+          <div id="result-guidance-list"></div>
+        </div>
+
+        <!-- Emergency / High Risk Next Steps -->
+        <div id="result-emergency-guidance" class="guidance-box high-risk" style="display: none;">
+          <div class="guidance-title">🚨 If you’ve already interacted with it:</div>
+          <p style="font-size: 12.5px; color: #7F1D1D; line-height: 1.45;">• <strong>Stop communication:</strong> Do not reply or transfer any further funds.<br>• <strong>Contact your bank:</strong> If money was sent, call your bank immediately to freeze transactions.<br>• <strong>Change passwords:</strong> Update credentials through the official website or mobile app.</p>
+        </div>
+
+        <!-- Buttons -->
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px;">
+          <button class="btn-primary" onclick="CipherApp.switchTab('home')">Done</button>
+          <button class="btn-secondary" onclick="CipherApp.openQuickCheckSheet()">Check something else</button>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           7. ALERTS SCREEN
+           ========================================== -->
+      <div id="screen-alerts" class="cipher-screen">
+        <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 4px;">Security Alerts</h2>
+        <p style="font-size: 13px; color: var(--cipher-muted); margin-bottom: 16px;">Real-time threats and status notifications.</p>
+        
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="document.querySelectorAll('.filter-tab').forEach(b=>b.classList.remove('active')); this.classList.add('active'); CipherApp.renderAlerts('ALL')">All</button>
+          <button class="filter-tab" onclick="document.querySelectorAll('.filter-tab').forEach(b=>b.classList.remove('active')); this.classList.add('active'); CipherApp.renderAlerts('HIGH')">🔴 High Risk</button>
+          <button class="filter-tab" onclick="document.querySelectorAll('.filter-tab').forEach(b=>b.classList.remove('active')); this.classList.add('active'); CipherApp.renderAlerts('SUSPICIOUS')">⚠️ Suspicious</button>
+          <button class="filter-tab" onclick="document.querySelectorAll('.filter-tab').forEach(b=>b.classList.remove('active')); this.classList.add('active'); CipherApp.renderAlerts('UPDATE')">Updates</button>
+        </div>
+
+        <div class="activity-list" id="alerts-activity-list"></div>
+      </div>
+
+      <!-- ==========================================
+           8. HISTORY SCREEN
+           ========================================== -->
+      <div id="screen-history" class="cipher-screen">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <div>
+            <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 2px;">Your activity</h2>
+            <p style="font-size: 13px; color: var(--cipher-muted);">Previous scans and checks</p>
+          </div>
+          <button onclick="CipherApp.clearHistory()" style="background: none; border: none; color: var(--cipher-blue-600); font-size: 13px; font-weight: 600; cursor: pointer;">Clear history</button>
+        </div>
+
+        <div class="activity-list" id="history-activity-list"></div>
+      </div>
+
+      <!-- ==========================================
+           9. PROFILE & SETTINGS SCREEN
+           ========================================== -->
+      <div id="screen-profile" class="cipher-screen">
+        <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 4px;">Profile & Settings</h2>
+        <p style="font-size: 13px; color: var(--cipher-muted); margin-bottom: 20px;">Manage preferences, accessibility and privacy</p>
+
+        <!-- Accessibility Group -->
+        <div class="section-label">Accessibility</div>
+        <div class="settings-group">
+          <div class="settings-row">
+            <div>
+              <div style="font-weight: 700; font-size: 14px;">Text size</div>
+              <div style="font-size: 12px; color: var(--cipher-muted);">Adjust font scaling</div>
+            </div>
+            <select id="select-text-size" onchange="CipherApp.setTextSize(this.value)" style="padding: 4px 8px; border-radius: 6px; border: 1px solid var(--cipher-slate-200); font-family: var(--font-main);">
+              <option value="standard">Standard</option>
+              <option value="large">Large</option>
+              <option value="extra-large">Extra Large</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <div>
+              <div style="font-weight: 700; font-size: 14px;">High contrast</div>
+              <div style="font-size: 12px; color: var(--cipher-muted);">Sharper boundaries & text</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggle-high-contrast" onchange="CipherApp.toggleHighContrast(this.checked)">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="settings-row">
+            <div>
+              <div style="font-weight: 700; font-size: 14px;">Simplified interface</div>
+              <div style="font-size: 12px; color: var(--cipher-muted);">Focus on top safety checks</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggle-simplified-mode" onchange="CipherApp.toggleSimplifiedMode(this.checked)">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Privacy & Security -->
+        <div class="section-label">Privacy & Security</div>
+        <div class="settings-group">
+          <div class="settings-row">
+            <span>🔒 Data & Privacy Policy</span>
+            <span style="color: var(--cipher-muted);">→</span>
+          </div>
+          <div class="settings-row">
+            <span>🛡️ Threat Intelligence Feeds</span>
+            <span style="color: var(--cipher-muted); font-size: 12px;">Active</span>
+          </div>
+          <div class="settings-row">
+            <span>ℹ️ About CIPHER</span>
+            <span style="color: var(--cipher-muted);">v1.0.0</span>
+          </div>
+        </div>
+
+        <!-- Brand Showcase -->
+        <div class="section-label">Brand Assets</div>
+        <div class="settings-group" style="padding: 16px;">
+          <div id="brand-variants-target"></div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ==========================================
+         10. BOTTOM SHEET MODAL (QUICK CHECK)
+         ========================================== -->
+    <div id="quick-check-overlay" class="bottom-sheet-overlay">
+      <div class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <h3 class="sheet-title">Choose what you want to check</h3>
+        <div class="sheet-options-list">
+          <div class="sheet-option-item" onclick="CipherApp.openDetector('messages')">
+            <span style="font-size: 22px;">💬</span>
+            <div>
+              <div style="font-weight: 700; font-size: 14px; color: var(--cipher-navy-900);">Message</div>
+              <div style="font-size: 12px; color: var(--cipher-muted);">Check SMS, chat, or suspicious text</div>
+            </div>
+          </div>
+          <div class="sheet-option-item" onclick="CipherApp.openDetector('unknown_numbers')">
+            <span style="font-size: 22px;">🔢</span>
+            <div>
+              <div style="font-weight: 700; font-size: 14px; color: var(--cipher-navy-900);">Phone number</div>
+              <div style="font-size: 12px; color: var(--cipher-muted);">Check unfamiliar caller risk</div>
+            </div>
+          </div>
+          <div class="sheet-option-item" onclick="CipherApp.openDetector('websites')">
+            <span style="font-size: 22px;">🌐</span>
+            <div>
+              <div style="font-weight: 700; font-size: 14px; color: var(--cipher-navy-900);">Website / Link</div>
+              <div style="font-size: 12px; color: var(--cipher-muted);">Scan URL before opening</div>
+            </div>
+          </div>
+          <div class="sheet-option-item" onclick="CipherApp.openDetector('qr_codes')">
+            <span style="font-size: 22px;">📷</span>
+            <div>
+              <div style="font-weight: 700; font-size: 14px; color: var(--cipher-navy-900);">QR code</div>
+              <div style="font-size: 12px; color: var(--cipher-muted);">Scan destination safely</div>
+            </div>
+          </div>
+          <div class="sheet-option-item" onclick="CipherApp.openDetector('images')">
+            <span style="font-size: 22px;">🖼️</span>
+            <div>
+              <div style="font-weight: 700; font-size: 14px; color: var(--cipher-navy-900);">Image</div>
+              <div style="font-size: 12px; color: var(--cipher-muted);">Analyze screenshot or receipt</div>
+            </div>
+          </div>
+          <div class="sheet-option-item" onclick="CipherApp.openDetector('voice')">
+            <span style="font-size: 22px;">🎙️</span>
+            <div>
+              <div style="font-weight: 700; font-size: 14px; color: var(--cipher-navy-900);">Audio</div>
+              <div style="font-size: 12px; color: var(--cipher-muted);">Inspect voice message or recording</div>
+            </div>
+          </div>
+          <div class="sheet-option-item" onclick="CipherApp.openDetector('virus_files')">
+            <span style="font-size: 22px;">📁</span>
+            <div>
+              <div style="font-weight: 700; font-size: 14px; color: var(--cipher-navy-900);">File</div>
+              <div style="font-size: 12px; color: var(--cipher-muted);">Scan attachment or download</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         11. 5-ITEM BOTTOM NAVIGATION BAR
+         ========================================== -->
+    <nav class="cipher-bottom-nav">
+      <button class="nav-item active" data-tab="home">
+        <span class="nav-item-icon">🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-tab="detect">
+        <span class="nav-item-icon">🔍</span>
+        <span>Detect</span>
+      </button>
+      <button class="nav-item" data-tab="alerts">
+        <span class="nav-item-icon">🔔</span>
+        <span>Alerts</span>
+      </button>
+      <button class="nav-item" data-tab="history">
+        <span class="nav-item-icon">📋</span>
+        <span>History</span>
+      </button>
+      <button class="nav-item" data-tab="profile">
+        <span class="nav-item-icon">👤</span>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/logo.js"></script>
+  <script src="js/detection_engine.js"></script>
+  <script src="js/qr_scanner.js"></script>
+  <script src="js/audio_analyzer.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Initialize Logo SVGs dynamically
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.CipherLogo) {
+        const splashTarget = document.getElementById('splash-logo-target');
+        if (splashTarget) splashTarget.innerHTML = CipherLogo.getShieldSvg('#2563EB', '#60A5FA', 72);
+
+        const homeTarget = document.getElementById('home-logo-icon-target');
+        if (homeTarget) homeTarget.innerHTML = CipherLogo.getAppIcon(44, 'white');
+
+        CipherLogo.renderAllVariantsToContainer('brand-variants-target');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 """
-SafeGuard AI — Online Safety & Scam Detection System
+CIPHER — Online Safety & Scam Detection System
 Streamlit Web Application Interface
 """
 
@@ -13,7 +13,7 @@ import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go
 
-from src.predict import SafeguardPredictor
+from src.predict import CipherPredictor
 from src.explain import generate_explanation
 from src.url_analyzer import analyze_urls_in_text
 from src.reputation import ThreatIntelProvider
@@ -23,7 +23,7 @@ from src.train import ALL_CATEGORIES, train_and_evaluate_models
 
 # Page Configuration
 st.set_page_config(
-    page_title="SafeGuard AI — Cyber Safety & Scam Detection",
+    page_title="CIPHER — Cyber Safety & Scam Detection",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -133,14 +133,14 @@ st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 # Initialize Predictor Engine (cached)
 @st.cache_resource
 def get_predictor():
-    return SafeguardPredictor()
+    return CipherPredictor()
 
 predictor = get_predictor()
 
 # Header Banner
 st.markdown("""
 <div class="main-header">
-    <div class="main-title">🛡️ SafeGuard AI</div>
+    <div class="main-title">🛡️ CIPHER</div>
     <div class="main-subtitle">AI-Powered Online Safety & Scam Detection System</div>
 </div>
 """, unsafe_allow_html=True)
@@ -468,7 +468,7 @@ with tab_docs:
     ### 1. Research Problem & Objective
     Online fraud, phishing, blackmail, and cyberbullying continue to expand rapidly across digital messaging platforms. 
     Traditional keyword-blocking systems produce high false-positive rates and fail against sophisticated social engineering.
-    **SafeGuard AI** implements a hybrid multi-label NLP classification architecture that combines statistical TF-IDF n-gram representations 
+    **CIPHER** implements a hybrid multi-label NLP classification architecture that combines statistical TF-IDF n-gram representations 
     with heuristic domain-aware threat indicators.
 
     ### 2. Supported Threat Taxonomy

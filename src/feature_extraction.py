@@ -1,5 +1,5 @@
 """
-SafeGuard AI - Feature Extraction & Heuristic Indicator Module
+CIPHER - Feature Extraction & Heuristic Indicator Module
 """
 
 import re
@@ -129,8 +129,8 @@ def create_vectorizer() -> TfidfVectorizer:
     return TfidfVectorizer(
         preprocessor=preprocess_tokens,
         ngram_range=(1, 2),
-        min_df=1,
-        max_features=2500,
+        min_df=2,
+        max_features=10000,
         sublinear_tf=True
     )
 

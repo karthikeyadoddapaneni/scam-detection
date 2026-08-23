@@ -1,5 +1,5 @@
 """
-SafeGuard AI - Safety Recommendation Engine
+CIPHER - Safety Recommendation Engine
 """
 
 from typing import List, Dict, Any

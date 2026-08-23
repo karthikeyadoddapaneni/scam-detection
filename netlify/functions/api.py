@@ -1,5 +1,5 @@
 """
-SafeGuard AI — Netlify Python Serverless Function Handler
+CIPHER — Netlify Python Serverless Function Handler
 """
 
 import os
@@ -16,7 +16,7 @@ for p in [parent_root, "/var/task", curr_dir]:
         sys.path.insert(0, p)
 
 try:
-    from src.predict import SafeguardPredictor
+    from src.predict import CipherPredictor
     from src.explain import generate_explanation
     from src.url_analyzer import analyze_urls_in_text
     from src.reputation import ThreatIntelProvider
@@ -54,7 +54,7 @@ def handler(event, context):
             "headers": headers,
             "body": json.dumps({
                 "status": "online",
-                "system": "SafeGuard AI",
+                "system": "CIPHER",
                 "platform": "Netlify Serverless Functions",
                 "import_status": IMPORT_SUCCESS,
                 "import_error": IMPORT_ERROR
@@ -86,7 +86,7 @@ def handler(event, context):
 
             global predictor
             if predictor is None:
-                predictor = SafeguardPredictor()
+                predictor = CipherPredictor()
 
             # 1. Prediction
             result = predictor.predict(text)

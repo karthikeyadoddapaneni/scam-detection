@@ -1,8 +1,8 @@
 {
   "best_model_name": "Support Vector Machine (Linear)",
-  "n_samples": 127,
-  "n_train": 95,
-  "n_test": 32,
+  "n_samples": 49056,
+  "n_train": 36792,
+  "n_test": 12264,
   "classes": [
     "SAFE",
     "SCAM",
@@ -17,31 +17,31 @@
   ],
   "evaluations": {
     "Logistic Regression": {
-      "exact_match_accuracy": 0.0,
-      "hamming_loss": 0.1625,
-      "f1_macro": 0.0625,
-      "f1_micro": 0.16129032258064516,
-      "f1_weighted": 0.1206140350877193,
-      "precision_macro": 0.1,
-      "recall_macro": 0.045454545454545456,
+      "exact_match_accuracy": 0.7867742987606001,
+      "hamming_loss": 0.04643672537508154,
+      "f1_macro": 0.32477280012663456,
+      "f1_micro": 0.8101983002832861,
+      "f1_weighted": 0.8106144976203231,
+      "precision_macro": 0.3090127671735424,
+      "recall_macro": 0.35306480553015057,
       "class_report": {
         "SAFE": {
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1-score": 0.0,
-          "support": 9.0
+          "precision": 0.9300275482093664,
+          "recall": 0.7256053875913455,
+          "f1-score": 0.815196394075982,
+          "support": 6979.0
         },
         "SCAM": {
-          "precision": 1.0,
-          "recall": 0.45454545454545453,
-          "f1-score": 0.625,
-          "support": 11.0
+          "precision": 0.8106796116504854,
+          "recall": 0.9589827727645611,
+          "f1-score": 0.8786170612551673,
+          "support": 2438.0
         },
         "PHISHING": {
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1-score": 0.0,
-          "support": 14.0
+          "precision": 0.7073971655720706,
+          "recall": 0.8595128097438052,
+          "f1-score": 0.7760712931361395,
+          "support": 4762.0
         },
         "FINANCIAL_COERCION": {
           "precision": 0.0,
@@ -50,16 +50,16 @@
           "support": 3.0
         },
         "THREAT": {
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1-score": 0.0,
-          "support": 5.0
+          "precision": 0.642023346303502,
+          "recall": 0.9865470852017937,
+          "f1-score": 0.7778432527990572,
+          "support": 669.0
         },
         "BLACKMAIL": {
           "precision": 0.0,
           "recall": 0.0,
           "f1-score": 0.0,
-          "support": 2.0
+          "support": 1.0
         },
         "CYBERBULLYING": {
           "precision": 0.0,
@@ -71,13 +71,13 @@
           "precision": 0.0,
           "recall": 0.0,
           "f1-score": 0.0,
-          "support": 10.0
+          "support": 6.0
         },
         "INVESTMENT_SCAM": {
           "precision": 0.0,
           "recall": 0.0,
           "f1-score": 0.0,
-          "support": 1.0
+          "support": 2.0
         },
         "JOB_SCAM": {
           "precision": 0.0,
@@ -86,152 +86,152 @@
           "support": 1.0
         },
         "micro avg": {
-          "precision": 1.0,
-          "recall": 0.08771929824561403,
-          "f1-score": 0.16129032258064516,
-          "support": 57.0
+          "precision": 0.8026811067820115,
+          "recall": 0.8178576234692504,
+          "f1-score": 0.8101983002832861,
+          "support": 14862.0
         },
         "macro avg": {
-          "precision": 0.1,
-          "recall": 0.045454545454545456,
-          "f1-score": 0.0625,
-          "support": 57.0
+          "precision": 0.3090127671735424,
+          "recall": 0.35306480553015057,
+          "f1-score": 0.32477280012663456,
+          "support": 14862.0
         },
         "weighted avg": {
-          "precision": 0.19298245614035087,
-          "recall": 0.08771929824561403,
-          "f1-score": 0.1206140350877193,
-          "support": 57.0
+          "precision": 0.8252750688526642,
+          "recall": 0.8178576234692504,
+          "f1-score": 0.8106144976203231,
+          "support": 14862.0
         },
         "samples avg": {
-          "precision": 0.15625,
-          "recall": 0.078125,
-          "f1-score": 0.10416666666666666,
-          "support": 57.0
+          "precision": 0.7948331158947596,
+          "recall": 0.7946972167862578,
+          "f1-score": 0.7945993694281366,
+          "support": 14862.0
         }
       }
     },
     "Support Vector Machine (Linear)": {
-      "exact_match_accuracy": 0.46875,
-      "hamming_loss": 0.109375,
-      "f1_macro": 0.6058767507002801,
-      "f1_micro": 0.6846846846846847,
-      "f1_weighted": 0.6681547004766819,
-      "precision_macro": 0.5995238095238096,
-      "recall_macro": 0.6928860028860029,
+      "exact_match_accuracy": 0.7893020221787345,
+      "hamming_loss": 0.045490867579908674,
+      "f1_macro": 0.43729818961820854,
+      "f1_micro": 0.8143489401351036,
+      "f1_weighted": 0.8148387215295025,
+      "precision_macro": 0.47676048918738595,
+      "recall_macro": 0.43855656994040454,
       "class_report": {
         "SAFE": {
-          "precision": 0.8,
-          "recall": 0.4444444444444444,
-          "f1-score": 0.5714285714285714,
-          "support": 9.0
+          "precision": 0.9360798078699427,
+          "recall": 0.7260352486029518,
+          "f1-score": 0.8177856681730149,
+          "support": 6979.0
         },
         "SCAM": {
-          "precision": 0.5714285714285714,
-          "recall": 0.7272727272727273,
-          "f1-score": 0.64,
-          "support": 11.0
+          "precision": 0.813273727647868,
+          "recall": 0.9700574241181296,
+          "f1-score": 0.8847736625514403,
+          "support": 2438.0
         },
         "PHISHING": {
-          "precision": 0.8571428571428571,
-          "recall": 0.8571428571428571,
-          "f1-score": 0.8571428571428571,
-          "support": 14.0
+          "precision": 0.7095613433858807,
+          "recall": 0.869592608147837,
+          "f1-score": 0.7814682015474618,
+          "support": 4762.0
         },
         "FINANCIAL_COERCION": {
-          "precision": 0.6,
-          "recall": 1.0,
-          "f1-score": 0.75,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
           "support": 3.0
         },
         "THREAT": {
-          "precision": 0.3333333333333333,
-          "recall": 0.2,
-          "f1-score": 0.25,
-          "support": 5.0
+          "precision": 0.642023346303502,
+          "recall": 0.9865470852017937,
+          "f1-score": 0.7778432527990572,
+          "support": 669.0
         },
         "BLACKMAIL": {
           "precision": 0.0,
           "recall": 0.0,
           "f1-score": 0.0,
-          "support": 2.0
+          "support": 1.0
         },
         "CYBERBULLYING": {
-          "precision": 0.3333333333333333,
-          "recall": 1.0,
-          "f1-score": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
           "support": 1.0
         },
         "CREDENTIAL_THEFT": {
-          "precision": 1.0,
-          "recall": 0.7,
-          "f1-score": 0.8235294117647058,
-          "support": 10.0
+          "precision": 0.6666666666666666,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.4444444444444444,
+          "support": 6.0
         },
         "INVESTMENT_SCAM": {
-          "precision": 0.5,
-          "recall": 1.0,
+          "precision": 1.0,
+          "recall": 0.5,
           "f1-score": 0.6666666666666666,
-          "support": 1.0
+          "support": 2.0
         },
         "JOB_SCAM": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1-score": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
           "support": 1.0
         },
         "micro avg": {
-          "precision": 0.7037037037037037,
-          "recall": 0.6666666666666666,
-          "f1-score": 0.6846846846846847,
-          "support": 57.0
+          "precision": 0.8055829876884587,
+          "recall": 0.8233077647692101,
+          "f1-score": 0.8143489401351036,
+          "support": 14862.0
         },
         "macro avg": {
-          "precision": 0.5995238095238096,
-          "recall": 0.6928860028860029,
-          "f1-score": 0.6058767507002801,
-          "support": 57.0
+          "precision": 0.47676048918738595,
+          "recall": 0.43855656994040454,
+          "f1-score": 0.43729818961820854,
+          "support": 14862.0
         },
         "weighted avg": {
-          "precision": 0.7155388471177945,
-          "recall": 0.6666666666666666,
-          "f1-score": 0.6681547004766819,
-          "support": 57.0
+          "precision": 0.8296398239140386,
+          "recall": 0.8233077647692101,
+          "f1-score": 0.8148387215295025,
+          "support": 14862.0
         },
         "samples avg": {
-          "precision": 0.6927083333333333,
-          "recall": 0.6458333333333333,
-          "f1-score": 0.653125,
-          "support": 57.0
+          "precision": 0.7985431615568601,
+          "recall": 0.7991003479017177,
+          "f1-score": 0.7985649054142203,
+          "support": 14862.0
         }
       }
     },
     "Random Forest": {
-      "exact_match_accuracy": 0.0,
-      "hamming_loss": 0.165625,
-      "f1_macro": 0.06333333333333332,
-      "f1_micro": 0.15873015873015872,
-      "f1_weighted": 0.12923976608187135,
-      "precision_macro": 0.18,
-      "recall_macro": 0.04350649350649351,
+      "exact_match_accuracy": 0.7889758643183301,
+      "hamming_loss": 0.04568656229615134,
+      "f1_macro": 0.3258571351829319,
+      "f1_micro": 0.8133515440221193,
+      "f1_weighted": 0.8136809112688899,
+      "precision_macro": 0.30985121357406764,
+      "recall_macro": 0.3545247791948893,
       "class_report": {
         "SAFE": {
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1-score": 0.0,
-          "support": 9.0
+          "precision": 0.9331128261668504,
+          "recall": 0.727611405645508,
+          "f1-score": 0.8176475324047984,
+          "support": 6979.0
         },
         "SCAM": {
-          "precision": 0.8,
-          "recall": 0.36363636363636365,
-          "f1-score": 0.5,
-          "support": 11.0
+          "precision": 0.8126721763085399,
+          "recall": 0.9680065627563577,
+          "f1-score": 0.8835642081617372,
+          "support": 2438.0
         },
         "PHISHING": {
-          "precision": 1.0,
-          "recall": 0.07142857142857142,
-          "f1-score": 0.13333333333333333,
-          "support": 14.0
+          "precision": 0.7107037869617845,
+          "recall": 0.8630827383452331,
+          "f1-score": 0.7795163584637269,
+          "support": 4762.0
         },
         "FINANCIAL_COERCION": {
           "precision": 0.0,
@@ -240,16 +240,16 @@
           "support": 3.0
         },
         "THREAT": {
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1-score": 0.0,
-          "support": 5.0
+          "precision": 0.642023346303502,
+          "recall": 0.9865470852017937,
+          "f1-score": 0.7778432527990572,
+          "support": 669.0
         },
         "BLACKMAIL": {
           "precision": 0.0,
           "recall": 0.0,
           "f1-score": 0.0,
-          "support": 2.0
+          "support": 1.0
         },
         "CYBERBULLYING": {
           "precision": 0.0,
@@ -261,13 +261,13 @@
           "precision": 0.0,
           "recall": 0.0,
           "f1-score": 0.0,
-          "support": 10.0
+          "support": 6.0
         },
         "INVESTMENT_SCAM": {
           "precision": 0.0,
           "recall": 0.0,
           "f1-score": 0.0,
-          "support": 1.0
+          "support": 2.0
         },
         "JOB_SCAM": {
           "precision": 0.0,
@@ -276,152 +276,152 @@
           "support": 1.0
         },
         "micro avg": {
-          "precision": 0.8333333333333334,
-          "recall": 0.08771929824561403,
-          "f1-score": 0.15873015873015872,
-          "support": 57.0
+          "precision": 0.8054364320116117,
+          "recall": 0.8214237653074956,
+          "f1-score": 0.8133515440221193,
+          "support": 14862.0
         },
         "macro avg": {
-          "precision": 0.18,
-          "recall": 0.04350649350649351,
-          "f1-score": 0.06333333333333332,
-          "support": 57.0
+          "precision": 0.30985121357406764,
+          "recall": 0.3545247791948893,
+          "f1-score": 0.3258571351829319,
+          "support": 14862.0
         },
         "weighted avg": {
-          "precision": 0.4,
-          "recall": 0.08771929824561403,
-          "f1-score": 0.12923976608187135,
-          "support": 57.0
+          "precision": 0.828110229568546,
+          "recall": 0.8214237653074956,
+          "f1-score": 0.8136809112688899,
+          "support": 14862.0
         },
         "samples avg": {
-          "precision": 0.15625,
-          "recall": 0.07291666666666666,
-          "f1-score": 0.09895833333333333,
-          "support": 57.0
+          "precision": 0.7971026310067407,
+          "recall": 0.7970482713633399,
+          "f1-score": 0.7968906283974776,
+          "support": 14862.0
         }
       }
     },
     "Gradient Boosting": {
-      "exact_match_accuracy": 0.125,
-      "hamming_loss": 0.209375,
-      "f1_macro": 0.36011904761904756,
-      "f1_micro": 0.29473684210526313,
-      "f1_weighted": 0.2746449456975773,
-      "precision_macro": 0.41785714285714287,
-      "recall_macro": 0.4271139971139971,
+      "exact_match_accuracy": 0.701320939334638,
+      "hamming_loss": 0.055316373124592304,
+      "f1_macro": 0.43129320068933746,
+      "f1_micro": 0.7644444444444445,
+      "f1_weighted": 0.7661417036725545,
+      "precision_macro": 0.4471378828853162,
+      "recall_macro": 0.4812757729064102,
       "class_report": {
         "SAFE": {
-          "precision": 0.16666666666666666,
-          "recall": 0.2222222222222222,
-          "f1-score": 0.19047619047619047,
-          "support": 9.0
+          "precision": 0.8874864767399928,
+          "recall": 0.7052586330419831,
+          "f1-score": 0.7859481037924152,
+          "support": 6979.0
         },
         "SCAM": {
-          "precision": 0.42857142857142855,
-          "recall": 0.2727272727272727,
-          "f1-score": 0.3333333333333333,
-          "support": 11.0
+          "precision": 0.9319929036073329,
+          "recall": 0.6464315012305168,
+          "f1-score": 0.7633809639137806,
+          "support": 2438.0
         },
         "PHISHING": {
-          "precision": 1.0,
-          "recall": 0.14285714285714285,
-          "f1-score": 0.25,
-          "support": 14.0
+          "precision": 0.6808849557522124,
+          "recall": 0.8078538429231416,
+          "f1-score": 0.7389550518632347,
+          "support": 4762.0
         },
         "FINANCIAL_COERCION": {
-          "precision": 0.25,
-          "recall": 0.3333333333333333,
-          "f1-score": 0.2857142857142857,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
           "support": 3.0
         },
         "THREAT": {
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1-score": 0.0,
-          "support": 5.0
+          "precision": 0.6376811594202898,
+          "recall": 0.9865470852017937,
+          "f1-score": 0.7746478873239436,
+          "support": 669.0
         },
         "BLACKMAIL": {
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1-score": 0.0,
-          "support": 2.0
-        },
-        "CYBERBULLYING": {
-          "precision": 0.5,
-          "recall": 1.0,
-          "f1-score": 0.6666666666666666,
-          "support": 1.0
-        },
-        "CREDENTIAL_THEFT": {
-          "precision": 0.5,
-          "recall": 0.3,
-          "f1-score": 0.375,
-          "support": 10.0
-        },
-        "INVESTMENT_SCAM": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1-score": 1.0,
-          "support": 1.0
-        },
-        "JOB_SCAM": {
           "precision": 0.3333333333333333,
           "recall": 1.0,
           "f1-score": 0.5,
           "support": 1.0
         },
+        "CYBERBULLYING": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "CREDENTIAL_THEFT": {
+          "precision": 0.5,
+          "recall": 0.16666666666666666,
+          "f1-score": 0.25,
+          "support": 6.0
+        },
+        "INVESTMENT_SCAM": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 2.0
+        },
+        "JOB_SCAM": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
         "micro avg": {
-          "precision": 0.3684210526315789,
-          "recall": 0.24561403508771928,
-          "f1-score": 0.29473684210526313,
-          "support": 57.0
+          "precision": 0.7897833261587028,
+          "recall": 0.7406809312340197,
+          "f1-score": 0.7644444444444445,
+          "support": 14862.0
         },
         "macro avg": {
-          "precision": 0.41785714285714287,
-          "recall": 0.4271139971139971,
-          "f1-score": 0.36011904761904756,
-          "support": 57.0
+          "precision": 0.4471378828853162,
+          "recall": 0.4812757729064102,
+          "f1-score": 0.43129320068933746,
+          "support": 14862.0
         },
         "weighted avg": {
-          "precision": 0.4876775271512114,
-          "recall": 0.24561403508771928,
-          "f1-score": 0.2746449456975773,
-          "support": 57.0
+          "precision": 0.8168000947679069,
+          "recall": 0.7406809312340197,
+          "f1-score": 0.7661417036725545,
+          "support": 14862.0
         },
         "samples avg": {
-          "precision": 0.2630208333333333,
-          "recall": 0.2552083333333333,
-          "f1-score": 0.2458333333333333,
-          "support": 57.0
+          "precision": 0.7682852250489237,
+          "recall": 0.7381360078277887,
+          "f1-score": 0.7475130463144162,
+          "support": 14862.0
         }
       }
     },
     "XGBoost": {
-      "exact_match_accuracy": 0.1875,
-      "hamming_loss": 0.18125,
-      "f1_macro": 0.15734380708805262,
-      "f1_micro": 0.275,
-      "f1_weighted": 0.21924696652116227,
-      "precision_macro": 0.2357142857142857,
-      "recall_macro": 0.19516594516594518,
+      "exact_match_accuracy": 0.7800065231572081,
+      "hamming_loss": 0.047480430528375736,
+      "f1_macro": 0.32331809540823636,
+      "f1_micro": 0.8058676446074345,
+      "f1_weighted": 0.8062232900914581,
+      "precision_macro": 0.3074028957695852,
+      "recall_macro": 0.3514957186094838,
       "class_report": {
         "SAFE": {
-          "precision": 0.35714285714285715,
-          "recall": 0.5555555555555556,
-          "f1-score": 0.43478260869565216,
-          "support": 9.0
+          "precision": 0.922151321786691,
+          "recall": 0.724745665568133,
+          "f1-score": 0.811617458279846,
+          "support": 6979.0
         },
         "SCAM": {
-          "precision": 0.6666666666666666,
-          "recall": 0.18181818181818182,
-          "f1-score": 0.2857142857142857,
-          "support": 11.0
+          "precision": 0.804280289955126,
+          "recall": 0.955701394585726,
+          "f1-score": 0.8734770384254921,
+          "support": 2438.0
         },
         "PHISHING": {
-          "precision": 1.0,
-          "recall": 0.21428571428571427,
-          "f1-score": 0.35294117647058826,
-          "support": 14.0
+          "precision": 0.7055739996505329,
+          "recall": 0.8479630407391853,
+          "f1-score": 0.7702432045779686,
+          "support": 4762.0
         },
         "FINANCIAL_COERCION": {
           "precision": 0.0,
@@ -430,16 +430,16 @@
           "support": 3.0
         },
         "THREAT": {
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1-score": 0.0,
-          "support": 5.0
+          "precision": 0.642023346303502,
+          "recall": 0.9865470852017937,
+          "f1-score": 0.7778432527990572,
+          "support": 669.0
         },
         "BLACKMAIL": {
           "precision": 0.0,
           "recall": 0.0,
           "f1-score": 0.0,
-          "support": 2.0
+          "support": 1.0
         },
         "CYBERBULLYING": {
           "precision": 0.0,
@@ -451,43 +451,43 @@
           "precision": 0.0,
           "recall": 0.0,
           "f1-score": 0.0,
-          "support": 10.0
+          "support": 6.0
         },
         "INVESTMENT_SCAM": {
           "precision": 0.0,
           "recall": 0.0,
           "f1-score": 0.0,
-          "support": 1.0
+          "support": 2.0
         },
         "JOB_SCAM": {
-          "precision": 0.3333333333333333,
-          "recall": 1.0,
-          "f1-score": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
           "support": 1.0
         },
         "micro avg": {
-          "precision": 0.4782608695652174,
-          "recall": 0.19298245614035087,
-          "f1-score": 0.275,
-          "support": 57.0
+          "precision": 0.7986519526861825,
+          "recall": 0.8132149105100256,
+          "f1-score": 0.8058676446074345,
+          "support": 14862.0
         },
         "macro avg": {
-          "precision": 0.2357142857142857,
-          "recall": 0.19516594516594518,
-          "f1-score": 0.15734380708805262,
-          "support": 57.0
+          "precision": 0.3074028957695852,
+          "recall": 0.3514957186094838,
+          "f1-score": 0.32331809540823636,
+          "support": 14862.0
         },
         "weighted avg": {
-          "precision": 0.4365079365079365,
-          "recall": 0.19298245614035087,
-          "f1-score": 0.21924696652116227,
-          "support": 57.0
+          "precision": 0.8199425667253932,
+          "recall": 0.8132149105100256,
+          "f1-score": 0.8062232900914581,
+          "support": 14862.0
         },
         "samples avg": {
-          "precision": 0.296875,
-          "recall": 0.24479166666666666,
-          "f1-score": 0.2625,
-          "support": 57.0
+          "precision": 0.789410741465536,
+          "recall": 0.7897233094150902,
+          "f1-score": 0.7892367906066536,
+          "support": 14862.0
         }
       }
     }

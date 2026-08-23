@@ -1,5 +1,5 @@
 """
-SafeGuard AI - Explainable AI (XAI) Module
+CIPHER - Explainable AI (XAI) Module
 """
 
 from typing import Dict, List, Any
