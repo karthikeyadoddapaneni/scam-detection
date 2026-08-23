@@ -105,7 +105,7 @@ def handler(event, context):
 
             # 3. Recommendations & Explanation
             result["recommendations"] = get_safety_recommendations(result["predicted_categories"], url_results)
-            result["explanation"] = generate_explanation(result)
+            result["explanation"] = generate_explanation(result, text)
 
             return {
                 "statusCode": 200,
