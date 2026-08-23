@@ -57,22 +57,41 @@ def init_db(db_path: str = DB_PATH):
         conn.commit()
 
 
-def log_analysis(prediction_result: Dict[str, Any], text: str, db_path: str = DB_PATH) -> int:
+def log_analysis(prediction_result: Any = None, text: str = "", categories: str = "SAFE", risk_score: int = 0, explanation: Any = None, db_path: str = DB_PATH) -> int:
     """Logs an anonymous analysis transaction into the database."""
     init_db(db_path)
     timestamp = datetime.now().isoformat()
     snippet = text[:150] + "..." if len(text) > 150 else text
-    categories_json = json.dumps([c["category"] for c in prediction_result.get("predicted_categories", [])])
-    indicator_count = len(prediction_result.get("detected_indicators", []))
     
+    if isinstance(prediction_result, dict):
+        r_score = prediction_result.get("risk_score") or 0
+        r_level = prediction_result.get("risk_level") or "UNKNOWN"
+        cats_json = json.dumps([c["category"] for c in prediction_result.get("predicted_categories", [])])
+        indicator_count = len(prediction_result.get("detected_indicators", []))
+    else:
+        r_score = risk_score
+        r_level = str(categories)
+        cats_json = json.dumps([categories])
+        indicator_count = len(explanation) if isinstance(explanation, list) else 0
+
     with get_connection(db_path) as conn:
         cursor = conn.cursor()
         cursor.execute("""
             INSERT INTO analysis_history (timestamp, text_snippet, risk_score, risk_level, categories, indicator_count)
             VALUES (?, ?, ?, ?, ?, ?)
-        """, (timestamp, snippet, prediction_result["risk_score"], prediction_result["risk_level"], categories_json, indicator_count))
+        """, (timestamp, snippet, r_score, r_level, cats_json, indicator_count))
         conn.commit()
         return cursor.lastrowid
+
+
+def clear_all_history(db_path: str = DB_PATH):
+    """Clears all records from analysis_history and user_feedback."""
+    init_db(db_path)
+    with get_connection(db_path) as conn:
+        cursor = conn.cursor()
+        cursor.execute("DELETE FROM user_feedback;")
+        cursor.execute("DELETE FROM analysis_history;")
+        conn.commit()
 
 
 def log_user_feedback(analysis_id: int, predicted_cat: str, status: str, comment: str = "", db_path: str = DB_PATH):

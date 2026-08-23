@@ -9,8 +9,103 @@ const CipherDetectionEngine = {
   RISK_LEVELS: {
     SAFE: { label: 'Likely Safe', color: '#10B981', badgeClass: 'safe', icon: '✓' },
     LOW: { label: 'Low Risk', color: '#3B82F6', badgeClass: 'safe', icon: 'ℹ' },
+    LOW_RISK: { label: 'Low Risk', color: '#3B82F6', badgeClass: 'safe', icon: 'ℹ' },
     SUSPICIOUS: { label: 'Suspicious (Medium Risk)', color: '#F59E0B', badgeClass: 'suspicious', icon: '⚠' },
-    HIGH: { label: 'High Risk Detected', color: '#EF4444', badgeClass: 'high-risk', icon: '🚨' }
+    HIGH: { label: 'High Risk Detected', color: '#EF4444', badgeClass: 'high-risk', icon: '🚨' },
+    HIGH_RISK: { label: 'High Risk Detected', color: '#EF4444', badgeClass: 'high-risk', icon: '🚨' },
+    UNABLE_TO_VERIFY: { label: 'Unable to Verify', color: '#64748B', badgeClass: 'suspicious', icon: '❓' }
+  },
+
+  async _callApi(endpoint, bodyData) {
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyData)
+      });
+      if (response.ok) {
+        return await response.json();
+      }
+      return null;
+    } catch (e) {
+      console.warn('API server unreachable, using client-side safety engine fallback:', e);
+      return null;
+    }
+  },
+
+  async analyzeTextMessageAsync(text) {
+    const apiRes = await this._callApi('/api/detect/message', { text });
+    if (apiRes && apiRes.status === 'success') {
+      return this._formatApiResponse('Text Messages', text, apiRes);
+    }
+    return this.analyzeTextMessage(text);
+  },
+
+  async analyzeEmailAsync(subject, body, sender, links) {
+    const apiRes = await this._callApi('/api/detect/email', { subject, body, sender, links: links || [] });
+    if (apiRes && apiRes.status === 'success') {
+      return this._formatApiResponse('Email Scam & Phishing', subject || 'Email Content', apiRes);
+    }
+    return this.analyzeTextMessage(`${subject || ''} ${body}`);
+  },
+
+  async analyzeWebsiteUrlAsync(url) {
+    const apiRes = await this._callApi('/api/detect/url', { url });
+    if (apiRes && apiRes.status === 'success') {
+      return this._formatApiResponse('Websites', url, apiRes);
+    }
+    return this.analyzeWebsiteUrl(url);
+  },
+
+  async analyzePhoneNumberAsync(numberStr) {
+    const apiRes = await this._callApi('/api/detect/phone', { phone_number: numberStr });
+    if (apiRes && apiRes.status === 'success') {
+      return this._formatApiResponse('Unknown Numbers', numberStr, apiRes);
+    }
+    return this.analyzePhoneNumber(numberStr);
+  },
+
+  async analyzeQrCodeAsync(qrPayload) {
+    if (typeof qrPayload === 'string') {
+      const apiRes = await this._callApi('/api/detect/url', { url: qrPayload });
+      if (apiRes && apiRes.status === 'success') {
+        const formatted = this._formatApiResponse('QR Codes', qrPayload, apiRes);
+        formatted.inputPreview = `QR Payload: ${qrPayload}`;
+        return formatted;
+      }
+    }
+    return this.analyzeQrCode(qrPayload);
+  },
+
+  _formatApiResponse(serviceName, inputPreview, apiRes) {
+    const riskLevelKey = apiRes.risk_level || 'SAFE';
+    const riskMeta = this.RISK_LEVELS[riskLevelKey] || this.RISK_LEVELS.SAFE;
+    const isHigh = ['HIGH', 'HIGH_RISK'].includes(riskLevelKey);
+    const isSuspicious = riskLevelKey === 'SUSPICIOUS';
+
+    let headline = 'Safety Verification Result';
+    if (isHigh) headline = 'High Risk Threat Flagged by CIPHER AI';
+    else if (isSuspicious) headline = 'Suspicious Pattern Detected';
+    else if (riskLevelKey === 'UNABLE_TO_VERIFY') headline = 'Unable to Verify Reputation';
+    else headline = 'Likely Safe — No Threats Flagged';
+
+    const flags = (apiRes.reasons || []).map(r => ({
+      icon: isHigh ? 'danger' : (isSuspicious ? 'warning' : (riskLevelKey === 'UNABLE_TO_VERIFY' ? 'info' : 'success')),
+      text: r
+    }));
+
+    return {
+      service: serviceName,
+      inputPreview: inputPreview.length > 70 ? inputPreview.substring(0, 70) + '...' : inputPreview,
+      riskLevel: riskLevelKey,
+      riskMeta: riskMeta,
+      riskScore: apiRes.risk_score,
+      headline: headline,
+      subtitle: `Classification: ${(apiRes.classification || 'unknown').replace('_', ' ').toUpperCase()}`,
+      flags: flags.length ? flags : [{ icon: 'success', text: 'No warning indicators detected.' }],
+      guidance: apiRes.recommendations || ['Maintain standard digital security vigilance.'],
+      isHighRisk: isHigh
+    };
   },
 
   // 1. Text Messages & SMS Analysis

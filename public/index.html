@@ -358,6 +358,37 @@
           </div>
 
           <button class="btn-primary" onclick="CipherApp.runMessageCheck(document.getElementById('input-message-text').value)">Check message</button>
+        </div>
+      </div>
+
+      <!-- TOOL: Email Scam & Phishing -->
+      <div id="screen-tool-emails" class="cipher-screen">
+        <div class="detector-header">
+          <button class="back-btn" onclick="CipherApp.switchTab('home')">←</button>
+          <div>
+            <div class="detector-title">Email Scam & Phishing</div>
+            <div style="font-size: 12px; color: var(--cipher-muted);">Inspect subject, body, sender address & links</div>
+          </div>
+        </div>
+        <div class="detector-card-body">
+          <label class="input-label">Email Sender (Optional)</label>
+          <input type="text" id="input-email-sender" class="cipher-textarea" style="height: 42px; margin-bottom: 12px;" placeholder="e.g. 'security@bank-verify.xyz'">
+
+          <label class="input-label">Email Subject</label>
+          <input type="text" id="input-email-subject" class="cipher-textarea" style="height: 42px; margin-bottom: 12px;" placeholder="e.g. 'Immediate Action Required: Account Verification'">
+
+          <label class="input-label">Email Body</label>
+          <textarea id="input-email-body" class="cipher-textarea" placeholder="Paste full email body content here..."></textarea>
+          
+          <div style="margin: 12px 0 16px 0;">
+            <div style="font-size: 11.5px; font-weight: 700; color: var(--cipher-muted); margin-bottom: 6px;">Sample email scenarios:</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              <button onclick="document.getElementById('input-email-sender').value='support@bank-verify.xyz'; document.getElementById('input-email-subject').value='Urgent: Account Suspension Notice'; document.getElementById('input-email-body').value='Your online account requires immediate credential verification. Click http://bank-verify.xyz/login within 24 hours to prevent termination.'" style="font-size: 11px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--cipher-slate-200); background: #FFF; cursor: pointer;">🚨 Phishing Email</button>
+              <button onclick="document.getElementById('input-email-sender').value='hr@company.com'; document.getElementById('input-email-subject').value='Quarterly Team Update'; document.getElementById('input-email-body').value='Hi team, please review the notes from our all-hands meeting attached in the shared drive.'" style="font-size: 11px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--cipher-slate-200); background: #FFF; cursor: pointer;">🟢 Safe Email</button>
+            </div>
+          </div>
+
+          <button class="btn-primary" onclick="CipherApp.runEmailCheck(document.getElementById('input-email-subject').value, document.getElementById('input-email-body').value, document.getElementById('input-email-sender').value)">Check Email</button>
           <div class="privacy-badge-note">
             <span>🔒</span>
             <div><strong>Your privacy matters.</strong> Only upload content you’re comfortable analyzing. Content is checked locally in your session.</div>

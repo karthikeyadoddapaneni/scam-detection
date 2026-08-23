@@ -148,8 +148,19 @@ const CipherApp = {
   },
 
   // Run Check Methods
-  runMessageCheck(text) {
-    const result = window.CipherDetectionEngine.analyzeTextMessage(text);
+  async runMessageCheck(text) {
+    const btn = document.querySelector('#screen-tool-messages .btn-primary');
+    if (btn) btn.innerText = 'Analyzing message...';
+    const result = await window.CipherDetectionEngine.analyzeTextMessageAsync(text);
+    if (btn) btn.innerText = 'Check message';
+    this.displayResult(result);
+  },
+
+  async runEmailCheck(subject, body, sender) {
+    const btn = document.querySelector('#screen-tool-emails .btn-primary');
+    if (btn) btn.innerText = 'Checking email...';
+    const result = await window.CipherDetectionEngine.analyzeEmailAsync(subject, body, sender);
+    if (btn) btn.innerText = 'Check Email';
     this.displayResult(result);
   },
 
@@ -158,19 +169,28 @@ const CipherApp = {
     this.displayResult(result);
   },
 
-  runNumberCheck(number) {
-    const result = window.CipherDetectionEngine.analyzePhoneNumber(number);
+  async runNumberCheck(number) {
+    const btn = document.querySelector('#screen-tool-unknown-numbers .btn-primary');
+    if (btn) btn.innerText = 'Checking number...';
+    const result = await window.CipherDetectionEngine.analyzePhoneNumberAsync(number);
+    if (btn) btn.innerText = 'Check number';
     this.displayResult(result);
   },
 
-  runWebsiteCheck(url) {
-    const result = window.CipherDetectionEngine.analyzeWebsiteUrl(url);
+  async runWebsiteCheck(url) {
+    const btn = document.querySelector('#screen-tool-websites .btn-primary');
+    if (btn) btn.innerText = 'Checking website...';
+    const result = await window.CipherDetectionEngine.analyzeWebsiteUrlAsync(url);
+    if (btn) btn.innerText = 'Check website';
     this.displayResult(result);
   },
 
-  runQrCheck(qrPayload) {
+  async runQrCheck(qrPayload) {
     window.CipherQRScanner.stopCamera();
-    const result = window.CipherDetectionEngine.analyzeQrCode(qrPayload);
+    const btn = document.querySelector('#screen-tool-qr-codes .btn-primary');
+    if (btn) btn.innerText = 'Reading QR code...';
+    const result = await window.CipherDetectionEngine.analyzeQrCodeAsync(qrPayload);
+    if (btn) btn.innerText = 'Scan QR code';
     this.displayResult(result);
   },
 
@@ -282,9 +302,14 @@ const CipherApp = {
     }
   },
 
-  clearHistory() {
+  async clearHistory() {
     this.historyData = [];
     localStorage.removeItem('cipher_history');
+    try {
+      await fetch('/api/history', { method: 'DELETE' });
+    } catch (e) {
+      console.warn('History API clear error:', e);
+    }
     this.renderHistory();
   },
 
